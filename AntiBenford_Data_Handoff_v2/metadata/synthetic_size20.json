@@ -1,0 +1,39 @@
+{
+  "config": {
+    "anomaly_size": 20,
+    "seed": 62,
+    "normal_cluster_size": 80,
+    "normal_cluster_count": 6,
+    "anomaly_digits": [
+      1,
+      2,
+      3
+    ],
+    "inter_cluster_probability": 0.1,
+    "max_amount_magnitude": 5
+  },
+  "paper_setup": {
+    "total_cluster_count": 9,
+    "normal_cluster_count": 6,
+    "anomaly_cluster_count": 3,
+    "cluster_type": "balanced_bipartite_clique"
+  },
+  "statistics": {
+    "node_count": 540,
+    "anomaly_node_count": 60,
+    "transaction_count": 16200,
+    "internal_edge_count": 9900,
+    "cross_edge_count": 6300,
+    "first_digit_counts": {
+      "1": 4914,
+      "2": 2932,
+      "3": 2035,
+      "4": 1508,
+      "5": 1274,
+      "6": 1100,
+      "7": 918,
+      "8": 791,
+      "9": 728
+    }
+  }
+}

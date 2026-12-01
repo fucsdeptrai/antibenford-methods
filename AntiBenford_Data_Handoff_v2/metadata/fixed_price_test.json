@@ -1,0 +1,22 @@
+{
+  "scenario": "benign_fixed_price_store_on_benford_background",
+  "description": "A legitimate 50,000 VND pho shop receives payments from normal users inside a larger Benford-distributed transaction network. All nodes are ground-truth negatives.",
+  "config": {
+    "seed": 142,
+    "normal_user_count": 700,
+    "normal_merchant_count": 100,
+    "transactions_per_user": 8,
+    "fixed_price_customer_count": 250,
+    "fixed_price_amount": 50000,
+    "fixed_price_store_id": "pho_shop_50k"
+  },
+  "statistics": {
+    "node_count": 801,
+    "transaction_count": 5850,
+    "background_transaction_count": 5600,
+    "fixed_price_transaction_count": 250,
+    "amount": 50000,
+    "first_digit": 5,
+    "positive_ground_truth_count": 0
+  }
+}

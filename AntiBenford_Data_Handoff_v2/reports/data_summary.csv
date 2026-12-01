@@ -1,0 +1,7 @@
+dataset,node_count,normal_node_count,anomaly_node_count,anomaly_cluster_count,transaction_count,internal_transaction_count,cross_cluster_transaction_count,planted_internal_transaction_count,amount_min,amount_median,amount_mean,amount_max,chi_square_vs_benford,chi_square_per_node
+fixed_price_chain_test,820,820,0,0,5980,5980,0,0,1,1972.0,101938.3,995859,276.430887,0.337111
+fixed_price_test,801,801,0,0,5850,5600,250,0,1,1384.0,74402.37,995529,105.061864,0.131163
+synthetic_size110,810,480,330,3,33400,18675,14725,9075,1,963.5,66935.209,999943,2011.370138,2.483173
+synthetic_size20,540,480,60,3,16200,9900,6300,300,1,1107.0,73554.601,998905,7.715437,0.014288
+synthetic_size50,630,480,150,3,20347,11475,8872,1875,1,1066,70398.818,999940,174.883337,0.277593
+synthetic_size80,720,480,240,3,25815,14400,11415,4800,1,1089,69101.134,999343,720.686969,1.000954

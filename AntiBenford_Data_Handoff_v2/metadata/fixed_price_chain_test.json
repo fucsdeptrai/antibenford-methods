@@ -1,0 +1,43 @@
+{
+  "scenario": "benign_fixed_price_chain_on_benford_background",
+  "description": "A legitimate chain of stores transfers a fixed 500,000 VND amount between every pair of stores inside a Benford background. All nodes are ground-truth negatives.",
+  "config": {
+    "seed": 242,
+    "normal_user_count": 700,
+    "normal_merchant_count": 100,
+    "transactions_per_user": 8,
+    "chain_store_count": 20,
+    "fixed_price_amount": 500000,
+    "chain_store_ids": [
+      "chain_store_00",
+      "chain_store_01",
+      "chain_store_02",
+      "chain_store_03",
+      "chain_store_04",
+      "chain_store_05",
+      "chain_store_06",
+      "chain_store_07",
+      "chain_store_08",
+      "chain_store_09",
+      "chain_store_10",
+      "chain_store_11",
+      "chain_store_12",
+      "chain_store_13",
+      "chain_store_14",
+      "chain_store_15",
+      "chain_store_16",
+      "chain_store_17",
+      "chain_store_18",
+      "chain_store_19"
+    ]
+  },
+  "statistics": {
+    "node_count": 820,
+    "transaction_count": 5980,
+    "background_transaction_count": 5600,
+    "fixed_price_transaction_count": 380,
+    "amount": 500000,
+    "first_digit": 5,
+    "positive_ground_truth_count": 0
+  }
+}
