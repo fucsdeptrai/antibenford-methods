@@ -45,7 +45,7 @@ Tham số chung là `-k` (số khối, mặc định 3), `--output-root` và `--
 Quy tắc chung cho cả bốn file:
 
 - Dòng nào khác bản gốc đều có dấu `# [PATCH ...]`.
-- Chỉ xóa nguyên những hàm mà runner không bao giờ gọi. Mỗi chỗ xóa có dòng `# [REMOVED: never called here] def <tên>`.
+- Chỉ xóa nguyên những hàm mà runner không bao giờ gọi.
 - Mọi hàm còn lại giống bản gốc từng dòng.
 - SHA-256 tính trên file gốc sau khi đổi CRLF thành LF.
 

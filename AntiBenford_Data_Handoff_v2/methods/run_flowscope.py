@@ -45,8 +45,6 @@ class MinTree:
             cur = (2 * cur + 1) if self.nodes[2 * cur + 1] <= self.nodes[2 * cur + 2] else (2 * cur + 2)  #  select one from left child and right child
         return (cur - self.numBranches, self.nodes[cur])
 
-    # [REMOVED: never called here] def index_of
-
     # return the renewed value of degrees[idx]
     def changeVal(self, idx, delta):
         idx = self.checktype(idx)
@@ -82,8 +80,6 @@ class MinTree:
             self.nodes[cur] = nextParent
         return self.nodes[cur]
 
-    # [REMOVED: never called here] def dump
-
     def checktype(self, obj):
         obj_type = type(obj)
         if obj_type is np.ndarray:
@@ -116,20 +112,10 @@ class Model():
         name of model
     '''
 
-    # [REMOVED: never called here] def __init__
-
-    # [REMOVED: never called here] def __create__
-
 
 class DMmodel(Model):
     '''Interface for data mining model.
     '''
-
-    # [REMOVED: never called here] def __init__
-
-    # [REMOVED: never called here] def __create__
-
-    # [REMOVED: never called here] def run
 
 # ============================================================================
 # ORIGINAL: spartan2 spartan/model/flowscope/flowscopeFraudDect.py
@@ -166,8 +152,6 @@ class FlowScope( DMmodel ):
         self.graphnum = len(graphList)
         self.graphlist = graphList
                     
-
-    # [REMOVED: never called here] def __str__
 
     
     def run(self,  k=3, level=0, alpha=4, maxsize=-1):
@@ -517,8 +501,6 @@ class FlowScope( DMmodel ):
         
         return finalsets, self.bestAveScore
 
-
-    # [REMOVED: never called here] def anomaly_detection
 
 # ============================================================================
 # RUNNER (benchmark I/O only, no algorithm logic)

@@ -26,20 +26,10 @@ class Model():
         name of model
     '''
 
-    # [REMOVED: never called here] def __init__
-
-    # [REMOVED: never called here] def __create__
-
 
 class DMmodel(Model):
     '''Interface for data mining model.
     '''
-
-    # [REMOVED: never called here] def __init__
-
-    # [REMOVED: never called here] def __create__
-
-    # [REMOVED: never called here] def run
 
 # ============================================================================
 # ORIGINAL: spartan2 spartan/model/eigenspokes/EigenSpokes.py
@@ -77,10 +67,6 @@ class EigenSpokes(DMmodel):
             return x_outliers
     
     
-    # [REMOVED: never called here] def anomaly_detection
-
-    # [REMOVED: never called here] def save
-
 # ============================================================================
 # RUNNER (benchmark I/O only, no algorithm logic)
 # ============================================================================

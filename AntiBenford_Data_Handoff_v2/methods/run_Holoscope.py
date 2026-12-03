@@ -56,12 +56,6 @@ class MinTree:
                 break
             self.nodes[cur] = nextParent
 
-    # [REMOVED: never called here] def getVal
-
-    # [REMOVED: never called here] def setVal
-
-    # [REMOVED: never called here] def dump
-
 # ============================================================================
 # ORIGINAL: spartan2 spartan/model/_model.py (Model, DMmodel)
 # ============================================================================
@@ -74,20 +68,10 @@ class Model():
         name of model
     '''
 
-    # [REMOVED: never called here] def __init__
-
-    # [REMOVED: never called here] def __create__
-
 
 class DMmodel(Model):
     '''Interface for data mining model.
     '''
-
-    # [REMOVED: never called here] def __init__
-
-    # [REMOVED: never called here] def __create__
-
-    # [REMOVED: never called here] def run
 
 # ============================================================================
 # ORIGINAL: spartan2 spartan/util/basicutil.py (param_default)
@@ -147,8 +131,6 @@ def score_level_objects( objscores, p=0.90):
     levelobjs = tailobjs[levelidxs].T[0]
     return levelobjs
 
-# [REMOVED: never called here] def score_heristic_level_objects
-
 def nonzero_objects( objscores ):
     objects = np.where( objscores > 0 )[0]
     return objects
@@ -157,9 +139,6 @@ class Ptype(object):
     freq =0
     ts = 1
     rate=2
-    # [REMOVED: never called here] def ptype2str
-    # [REMOVED: never called here] def ptypes2str
-
 class HoloScopeOpt:
     def __init__(self, graphmat, qfun='exp', b=32,
                  aggmethod='sum', sdrop=True, mbd=0.5, sdropscale='linear',
@@ -253,10 +232,6 @@ class HoloScopeOpt:
         self.bestbsusps = np.array([])
 
 
-    # [REMOVED: never called here] def weightWithDropslop
-
-    # [REMOVED: never called here] def weightWithIDFprior
-
     'new objective with no f_A(v)/|A|'
     def maxobjfunc(self, A, fbs, bsusps=None):
         nu = 0.0
@@ -300,10 +275,6 @@ class HoloScopeOpt:
         else:
             print('[Error] Invalid method {}\n'.format(method))
         return bsusps
-
-    # [REMOVED: never called here] def evalsusp4ts
-
-    # [REMOVED: never called here] def evalsusp4rate
 
     'sink suspicious with qfunc, no f_A(v)/|A|'
     def prodsuspicious(self, fbs, A=None, scale='exp', ptype=[Ptype.freq]):
@@ -439,10 +410,6 @@ class HoloScopeOpt:
         self.sindegreciprocal.data[nozidx] = data[nozidx]**(-1)
 
         return
-
-    # [REMOVED: never called here] def tenormatricization
-
-    # [REMOVED: never called here] def initfastgreedyMD
 
     def initfastgreedy2D(self, numSing, rbd, eps=1.6):
         'rbd threshold that cut the singular vecotors, default is avg'
@@ -592,8 +559,6 @@ class HoloScopeOpt:
                     self.fastbestvx, self.fastbestA, \
                     self.fastbestfbs, self.fastbestbsusps
         return
-
-    # [REMOVED: never called here] def drawObjectiveCurve
 
 
 def holoscope_interface(wmat, alg, ptype, qfun, b, rateprop=None, tsprop=None,
@@ -774,8 +739,6 @@ class HoloScope( DMmodel ):
         self.qfun = param_default(params, 'qfun', 'exp')
         self.b = param_default(params,'b', 32)
 
-    # [REMOVED: never called here] def __str__
-
 
     def run(self, k:int=1, level:int=0, eps:float = 1.6):
         '''run with how many blocks are output.
@@ -848,10 +811,6 @@ class HoloScope( DMmodel ):
         self.nres = nres
 
         return nres
-
-    # [REMOVED: never called here] def anomaly_detection
-
-    # [REMOVED: never called here] def save
 
 # ============================================================================
 # RUNNER (benchmark I/O only, no algorithm logic)

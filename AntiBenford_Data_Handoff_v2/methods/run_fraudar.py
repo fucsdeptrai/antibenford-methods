@@ -55,8 +55,6 @@ class MinTree:
                 break
             self.nodes[cur] = nextParent
 
-    # [REMOVED: never called here] def dump
-
 # ============================================================================
 # ORIGINAL: FRAUDAR v1.1 by Bryan Hooi et al. -- greedy.py
 # ============================================================================
@@ -75,10 +73,6 @@ from scipy import sparse
 np.set_printoptions(threshold=sys.maxsize)  # [PATCH py3] was threshold='nan'
 np.set_printoptions(linewidth=160)
 
-# [REMOVED: never called here] def listToSparseMatrix
-
-# [REMOVED: never called here] def readData
-    
 
 def detectMultiple(M, detectFunc, numToDetect):
     Mcur = M.copy().tolil()
@@ -92,29 +86,11 @@ def detectMultiple(M, detectFunc, numToDetect):
                 Mcur[rs[i], cs[i]] = 0 
     return res
 
-# [REMOVED: never called here] def injectCliqueCamo
-
 # sum of weighted edges in rowSet and colSet, plus node suspiciousness values, in matrix M
 def c2Score(M, rowSet, colSet, nodeSusp):
     suspTotal = nodeSusp[0][list(rowSet)].sum() + nodeSusp[1][list(colSet)].sum()
     return M[list(rowSet),:][:,list(colSet)].sum(axis=None) + suspTotal
 
-
-# [REMOVED: never called here] def jaccard
-
-# [REMOVED: never called here] def getPrecision
-
-# [REMOVED: never called here] def getRecall
-
-# [REMOVED: never called here] def getFMeasure
-
-# [REMOVED: never called here] def getRowPrecision
-
-# [REMOVED: never called here] def getRowRecall
-
-# [REMOVED: never called here] def getRowFMeasure
-
-# [REMOVED: never called here] def sqrtWeightedAveDegree
 
 # run greedy algorithm using logarithmic weights
 def logWeightedAveDegree(M, nodeSusp=None):
@@ -130,8 +106,6 @@ def logWeightedAveDegree(M, nodeSusp=None):
 def aveDegree(M, nodeSusp=None):
     (m, n) = M.shape
     return fastGreedyDecreasing(M, [1] * n, nodeSusp)
-
-# [REMOVED: never called here] def subsetAboveDegree
 
 # @profile
 def fastGreedyDecreasing(M, colWeights, nodeSusp=None):
