@@ -1,6 +1,7 @@
 """Benford-only and Density-only ablations of AntiBenford (Chen & Tsourakakis, KDD 2022).
 
-Credit, code source, patches and removed functions: see README.md in this folder.
+Code source: tsourakakis-lab/antibenford-subgraphs @ 1057e46 (Tianyi Chen, Charalampos E. Tsourakakis).
+Every changed line is marked "# [PATCH ...]"; functions the runner never calls were removed.
 
 AntiBenford scores every node with the chi-square deviation s(u) of the first
 digits of its transactions from Benford's law, weights every edge from s(u),
@@ -21,17 +22,22 @@ transactions between two accounts are parallel edges), the same rule on every
 dataset.
 
 Usage (from repo root):
-  python AntiBenford_Data_Handoff_v2/methods/run_ablations.py                  # both ablations, 6 benchmark sets
-  python AntiBenford_Data_Handoff_v2/methods/run_ablations.py --method density_only synthetic_size80
-  python AntiBenford_Data_Handoff_v2/methods/run_ablations.py data/ethereum_clean.csv
+  python methods/run_ablations.py                  # both ablations, 6 benchmark sets
+  python methods/run_ablations.py --method density_only synthetic_size80
+  python methods/run_ablations.py data/ethereum_clean.csv
 
 Ablation study (AntiBenford vs. both ablations, raw and thresholded, tables and
 figures; see the ABLATION STUDY block near the end of this file):
-  python AntiBenford_Data_Handoff_v2/methods/run_ablations.py --study                      # 6 benchmark sets
-  python AntiBenford_Data_Handoff_v2/methods/run_ablations.py --study data/ethereum_clean.csv
-  python AntiBenford_Data_Handoff_v2/methods/run_ablations.py --study --simple data/ethereum_clean.csv
+  python methods/run_ablations.py --study                      # 6 benchmark sets
+  python methods/run_ablations.py --study data/ethereum_clean.csv
+  python methods/run_ablations.py --study --simple data/ethereum_clean.csv
 """
-from _common import base_parser, run_all
+import sys
+from pathlib import Path
+
+# shared runner helpers (_common.py) live with the baselines in AntiBenford_Data_Handoff_v2/methods/
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "AntiBenford_Data_Handoff_v2" / "methods"))
+from _common import base_parser, run_all  # noqa: E402
 
 
 # ============================================================================
