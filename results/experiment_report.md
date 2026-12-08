@@ -2,19 +2,117 @@
 
 ## Benchmark của nhóm
 
-Đã kiểm chứng 49 tổ hợp chính gồm 7 phương pháp trên 7 bộ dữ liệu, 12 lượt đo độ nhạy hệ số hậu kiểm của AntiBenford, 112 cấu hình ablation và 4 lượt bổ sung HoloScope với `--cols nnz`. Sáu bộ có nhãn được chấm bằng `evaluate.py`. Các bộ Ethereum của tác giả và của nhóm dùng số ví được cảnh báo, runtime và phân phối chữ số đầu. [Bảng chỉ số đầy đủ](benchmark_comparison.csv)
+Đã kiểm chứng 49 tổ hợp chính gồm 7 phương pháp trên 7 bộ dữ liệu, 12 lượt đo độ nhạy hệ số hậu kiểm của AntiBenford, 112 cấu hình ablation và 4 lượt bổ sung HoloScope với `--cols nnz`. Sáu bộ có nhãn được chấm bằng `evaluate.py`. Các bộ Ethereum của tác giả và của nhóm dùng số ví được cảnh báo, runtime và phân phối chữ số đầu. [CSV tổng hợp](benchmark_comparison.csv)
 
-| Phương pháp | F1 cỡ 20 | F1 cỡ 50 | F1 cỡ 80 | F1 cỡ 110 | Cảnh báo nhầm tiệm phở | Cảnh báo nhầm chuỗi cửa hàng |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| AntiBenford | 0,000 | 1,000 | 1,000 | 1,000 | 485 | 491 |
-| Fraudar | 0,200 | 0,385 | 0,500 | 0,579 | 801 | 820 |
-| HoloScope | 0,190 | 0,333 | 0,401 | 0,455 | 702 | 722 |
-| EigenSpokes | 0,000 | 0,000 | 0,553 | 0,982 | 340 | 548 |
-| FlowScope | 0,200 | 0,385 | 0,500 | 0,579 | 801 | 820 |
-| Benford-only | 0,125 | 0,917 | 0,998 | 0,998 | 1 | 20 |
-| Density-only | 0,200 | 0,385 | 0,500 | 0,579 | 801 | 820 |
+### Synthetic có nhãn
+
+Cỡ là số ví trong mỗi cụm bất thường cài sẵn. Mỗi bộ có ba cụm dương tính với ID 6, 7 và 8.
+
+| Phương pháp | F1 cỡ 20 | F1 cỡ 50 | F1 cỡ 80 | F1 cỡ 110 |
+| --- | ---: | ---: | ---: | ---: |
+| AntiBenford | 0,000 | 1,000 | 1,000 | 1,000 |
+| Fraudar | 0,200 | 0,385 | 0,500 | 0,579 |
+| HoloScope | 0,190 | 0,333 | 0,401 | 0,455 |
+| EigenSpokes | 0,000 | 0,000 | 0,553 | 0,982 |
+| FlowScope | 0,200 | 0,385 | 0,500 | 0,579 |
+| Benford-only | 0,125 | 0,917 | 0,998 | 0,998 |
+| Density-only | 0,200 | 0,385 | 0,500 | 0,579 |
+
+Các bảng chi tiết ghi Precision, Recall, số ví được tìm đúng (TP), cảnh báo nhầm (FP), bỏ sót (FN), recall từng cụm và thời gian thuật toán.
+
+<details>
+<summary>Cỡ 20 · 60 ví bất thường</summary>
+
+| Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AntiBenford | 0,000 | 0,000 | 0,000 | 0 | 0 | 60 | 0,000 / 0,000 / 0,000 | 0,0127 |
+| Fraudar | 0,111 | 1,000 | 0,200 | 60 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,0707 |
+| HoloScope | 0,116 | 0,533 | 0,190 | 32 | 245 | 28 | 0,550 / 0,550 / 0,500 | 0,1514 |
+| EigenSpokes | 0,000 | 0,000 | 0,000 | 0 | 402 | 60 | 0,000 / 0,000 / 0,000 | 0,0135 |
+| FlowScope | 0,111 | 1,000 | 0,200 | 60 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1650 |
+| Benford-only | 1,000 | 0,067 | 0,125 | 4 | 0 | 56 | 0,000 / 0,050 / 0,150 | 0,0744 |
+| Density-only | 0,111 | 1,000 | 0,200 | 60 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,0791 |
+
+</details>
+
+<details>
+<summary>Cỡ 50 · 150 ví bất thường</summary>
+
+| Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AntiBenford | 1,000 | 1,000 | 1,000 | 150 | 0 | 0 | 1,000 / 1,000 / 1,000 | 0,0601 |
+| Fraudar | 0,238 | 1,000 | 0,385 | 150 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,0806 |
+| HoloScope | 0,245 | 0,520 | 0,333 | 78 | 240 | 72 | 0,500 / 0,540 / 0,520 | 0,1652 |
+| EigenSpokes | 0,000 | 0,000 | 0,000 | 0 | 425 | 150 | 0,000 / 0,000 / 0,000 | 0,0176 |
+| FlowScope | 0,238 | 1,000 | 0,385 | 150 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,2109 |
+| Benford-only | 1,000 | 0,847 | 0,917 | 127 | 0 | 23 | 0,540 / 1,000 / 1,000 | 0,0870 |
+| Density-only | 0,238 | 1,000 | 0,385 | 150 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1162 |
+
+</details>
+
+<details>
+<summary>Cỡ 80 · 240 ví bất thường</summary>
+
+| Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AntiBenford | 1,000 | 1,000 | 1,000 | 240 | 0 | 0 | 1,000 / 1,000 / 1,000 | 0,0693 |
+| Fraudar | 0,333 | 1,000 | 0,500 | 240 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1071 |
+| HoloScope | 0,332 | 0,508 | 0,401 | 122 | 246 | 118 | 0,512 / 0,500 / 0,512 | 0,2527 |
+| EigenSpokes | 0,412 | 0,842 | 0,553 | 202 | 288 | 38 | 1,000 / 0,525 / 1,000 | 0,0221 |
+| FlowScope | 0,333 | 1,000 | 0,500 | 240 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,2611 |
+| Benford-only | 1,000 | 0,996 | 0,998 | 239 | 0 | 1 | 0,988 / 1,000 / 1,000 | 0,1064 |
+| Density-only | 0,333 | 1,000 | 0,500 | 240 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1358 |
+
+</details>
+
+<details>
+<summary>Cỡ 110 · 330 ví bất thường</summary>
+
+| Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AntiBenford | 1,000 | 1,000 | 1,000 | 330 | 0 | 0 | 1,000 / 1,000 / 1,000 | 0,0838 |
+| Fraudar | 0,407 | 1,000 | 0,579 | 330 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1322 |
+| HoloScope | 0,408 | 0,515 | 0,455 | 170 | 247 | 160 | 0,518 / 0,518 / 0,509 | 0,3877 |
+| EigenSpokes | 0,965 | 1,000 | 0,982 | 330 | 12 | 0 | 1,000 / 1,000 / 1,000 | 0,0272 |
+| FlowScope | 0,407 | 1,000 | 0,579 | 330 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,3471 |
+| Benford-only | 0,997 | 1,000 | 0,998 | 330 | 1 | 0 | 1,000 / 1,000 / 1,000 | 0,1206 |
+| Density-only | 0,407 | 1,000 | 0,579 | 330 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1724 |
+
+</details>
+
+### Kiểm thử giao dịch đồng giá hợp lệ
+
+Mọi ví trong hai bộ này đều hợp lệ. Tỷ lệ cảnh báo nhầm bằng số ví bị cảnh báo chia cho tổng số ví. Bài kiểm thử đạt khi số cảnh báo bằng 0. Cả bảy phương pháp đều có cảnh báo ở hai bộ trong cấu hình chính.
+
+| Phương pháp | Tiệm phở · FP / tổng ví | Tỷ lệ | Chuỗi cửa hàng · FP / tổng ví | Tỷ lệ |
+| --- | ---: | ---: | ---: | ---: |
+| AntiBenford | 485/801 | 60,55% | 491/820 | 59,88% |
+| Fraudar | 801/801 | 100,00% | 820/820 | 100,00% |
+| HoloScope | 702/801 | 87,64% | 722/820 | 88,05% |
+| EigenSpokes | 340/801 | 42,45% | 548/820 | 66,83% |
+| FlowScope | 801/801 | 100,00% | 820/820 | 100,00% |
+| Benford-only | 1/801 | 0,12% | 20/820 | 2,44% |
+| Density-only | 801/801 | 100,00% | 820/820 | 100,00% |
+
+### Ethereum dùng chung
+
+Bộ `ethereum_clean` có 1.697.301 giao dịch và 76.873 ví. Bảng ghi số ví duy nhất được đưa vào danh sách cảnh báo. Việc đo F1 hoặc tỷ lệ cảnh báo nhầm trên Ethereum cần nhãn đối chứng.
+
+| Phương pháp | Số ví được cảnh báo | Runtime (s) | Chữ số đầu |
+| --- | ---: | ---: | --- |
+| AntiBenford | 148 | 9,94 | [Biểu đồ](antibenford/ethereum_clean/digit_distribution.png) |
+| Fraudar | 4.676 | 10,79 | [Biểu đồ](fraudar/ethereum_clean/digit_distribution.png) |
+| HoloScope | 12 | 5,27 | [Biểu đồ](holoscope/ethereum_clean/digit_distribution.png) |
+| EigenSpokes | 109 | 2,95 | [Biểu đồ](eigenspokes/ethereum_clean/digit_distribution.png) |
+| FlowScope | 38 | 23,23 | [Biểu đồ](flowscope/ethereum_clean/digit_distribution.png) |
+| Benford-only | 4.984 | 10,75 | [Biểu đồ](benford_only/ethereum_clean/digit_distribution.png) |
+| Density-only | 11 | 354,00 | [Biểu đồ](density_only/ethereum_clean/digit_distribution.png) |
+
+### Ablation và phạm vi so sánh
 
 Mỗi bản ablation gồm bốn phương pháp, hai chế độ có và không có ngưỡng lọc, trên cả bảy bộ dữ liệu. Bản đa đồ thị giữ từng giao dịch khi peeling. Bản đồ thị đơn gộp cạnh theo cặp ví nhưng vẫn tính chữ số đầu theo từng giao dịch. [Bảng đa đồ thị](ablation_study/tables/ablation_table.md) · [Bảng đồ thị đơn](ablation_study_simple/tables/ablation_table.md) · [Biểu đồ ablation](ablation_study/figures/f1_vs_size.png)
+
+Mỗi cỡ synthetic dùng một seed, nên bảng cho một kết quả ở mỗi cỡ và chưa đo được độ dao động giữa các đồ thị sinh khác nhau. Các phương pháp chạy với quy tắc cảnh báo riêng, ví dụ giới hạn cụm và ngưỡng Bonferroni. Ablation có phép so sánh AntiBenford với Benford-only trên cùng số ví được chọn để xem tác động của cấu trúc cạnh. [Cấu hình sinh dữ liệu](../AntiBenford_Data_Handoff_v2/metadata/) · [So sánh cùng ngân sách cảnh báo](experiment_analysis.md#1-cỡ-cụm-quyết-định-khả-năng-phát-hiện)
 
 ## Dữ liệu Ethereum bổ sung
 
