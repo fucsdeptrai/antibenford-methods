@@ -1,0 +1,478 @@
+{
+  "graph": "multi",
+  "dataset": "ethereum_clean",
+  "n_nodes": 76873,
+  "n_pairs": 550101,
+  "n_edges": 1697301,
+  "ln_n": 11.249909988510227,
+  "whole_graph": {
+    "size": 76873,
+    "edges": 1697301,
+    "density": 22.079286615586746,
+    "avg_degree": 44.15857323117349,
+    "density_ratio": 1.0,
+    "pairs": 550101,
+    "pair_density": 7.155971537470894,
+    "pair_avg_degree": 14.311943074941787,
+    "chi2": 51001.98801249785,
+    "psi": 0.663457755161082,
+    "pvalue": 0.0,
+    "mad": 0.016323268158171304,
+    "digit_hist": [
+      597100,
+      300820,
+      169843,
+      167026,
+      168427,
+      82524,
+      80339,
+      63424,
+      67798
+    ]
+  },
+  "methods": {
+    "AB": {
+      "runtime_sec": 398.595482299992,
+      "raw": {
+        "alerted_nodes": 6,
+        "subgraphs": [
+          {
+            "size": 2,
+            "edges": 10765,
+            "density": 5382.5,
+            "avg_degree": 10765.0,
+            "density_ratio": 243.78052125109218,
+            "pairs": 1,
+            "pair_density": 0.5,
+            "pair_avg_degree": 1.0,
+            "chi2": 46027.790483470584,
+            "psi": 23013.895241735292,
+            "pvalue": 0.0,
+            "mad": 0.1350831131747592,
+            "digit_hist": [
+              986,
+              1456,
+              467,
+              7587,
+              25,
+              40,
+              40,
+              54,
+              110
+            ]
+          },
+          {
+            "size": 2,
+            "edges": 14709,
+            "density": 7354.5,
+            "avg_degree": 14709.0,
+            "density_ratio": 333.0950011223702,
+            "pairs": 1,
+            "pair_density": 0.5,
+            "pair_avg_degree": 1.0,
+            "chi2": 18004.862607520365,
+            "psi": 9002.431303760182,
+            "pvalue": 0.0,
+            "mad": 0.11219358962054223,
+            "digit_hist": [
+              11854,
+              954,
+              833,
+              417,
+              335,
+              121,
+              69,
+              72,
+              54
+            ]
+          },
+          {
+            "size": 2,
+            "edges": 34353,
+            "density": 17176.5,
+            "avg_degree": 34353.0,
+            "density_ratio": 777.9463303798207,
+            "pairs": 1,
+            "pair_density": 0.5,
+            "pair_avg_degree": 1.0,
+            "chi2": 6023.246985800343,
+            "psi": 3011.6234929001716,
+            "pvalue": 0.0,
+            "mad": 0.03622900345623653,
+            "digit_hist": [
+              7682,
+              11239,
+              3771,
+              3740,
+              2490,
+              1855,
+              1608,
+              1214,
+              754
+            ]
+          }
+        ],
+        "top_nodes": [
+          [
+            "13",
+            "294"
+          ],
+          [
+            "3",
+            "48399"
+          ],
+          [
+            "124",
+            "48281"
+          ]
+        ]
+      },
+      "thresholded": {
+        "alerted_blocks": [
+          1,
+          2
+        ],
+        "alerted_nodes": 4
+      }
+    },
+    "AB-thm2": {
+      "runtime_sec": 398.595482299992,
+      "raw": {
+        "alerted_nodes": 6,
+        "subgraphs": [
+          {
+            "size": 2,
+            "edges": 10765,
+            "density": 5382.5,
+            "avg_degree": 10765.0,
+            "density_ratio": 243.78052125109218,
+            "pairs": 1,
+            "pair_density": 0.5,
+            "pair_avg_degree": 1.0,
+            "chi2": 46027.790483470584,
+            "psi": 23013.895241735292,
+            "pvalue": 0.0,
+            "mad": 0.1350831131747592,
+            "digit_hist": [
+              986,
+              1456,
+              467,
+              7587,
+              25,
+              40,
+              40,
+              54,
+              110
+            ]
+          },
+          {
+            "size": 2,
+            "edges": 14709,
+            "density": 7354.5,
+            "avg_degree": 14709.0,
+            "density_ratio": 333.0950011223702,
+            "pairs": 1,
+            "pair_density": 0.5,
+            "pair_avg_degree": 1.0,
+            "chi2": 18004.862607520365,
+            "psi": 9002.431303760182,
+            "pvalue": 0.0,
+            "mad": 0.11219358962054223,
+            "digit_hist": [
+              11854,
+              954,
+              833,
+              417,
+              335,
+              121,
+              69,
+              72,
+              54
+            ]
+          },
+          {
+            "size": 2,
+            "edges": 34353,
+            "density": 17176.5,
+            "avg_degree": 34353.0,
+            "density_ratio": 777.9463303798207,
+            "pairs": 1,
+            "pair_density": 0.5,
+            "pair_avg_degree": 1.0,
+            "chi2": 6023.246985800343,
+            "psi": 3011.6234929001716,
+            "pvalue": 0.0,
+            "mad": 0.03622900345623653,
+            "digit_hist": [
+              7682,
+              11239,
+              3771,
+              3740,
+              2490,
+              1855,
+              1608,
+              1214,
+              754
+            ]
+          }
+        ],
+        "top_nodes": [
+          [
+            "13",
+            "294"
+          ],
+          [
+            "3",
+            "48399"
+          ],
+          [
+            "124",
+            "48281"
+          ]
+        ]
+      },
+      "thresholded": {
+        "alerted_blocks": [
+          1,
+          2
+        ],
+        "alerted_nodes": 4
+      }
+    },
+    "B-only": {
+      "runtime_sec": 24.120984599998337,
+      "raw": {
+        "alerted_nodes": 6,
+        "subgraphs": [
+          {
+            "size": 2,
+            "edges": 0,
+            "density": 0.0,
+            "avg_degree": 0.0,
+            "density_ratio": 0.0,
+            "pairs": 0,
+            "pair_density": 0.0,
+            "pair_avg_degree": 0.0,
+            "chi2": 0.0,
+            "psi": 0.0,
+            "pvalue": 1.0,
+            "mad": 0.0,
+            "digit_hist": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "size": 2,
+            "edges": 0,
+            "density": 0.0,
+            "avg_degree": 0.0,
+            "density_ratio": 0.0,
+            "pairs": 0,
+            "pair_density": 0.0,
+            "pair_avg_degree": 0.0,
+            "chi2": 0.0,
+            "psi": 0.0,
+            "pvalue": 1.0,
+            "mad": 0.0,
+            "digit_hist": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "size": 2,
+            "edges": 0,
+            "density": 0.0,
+            "avg_degree": 0.0,
+            "density_ratio": 0.0,
+            "pairs": 0,
+            "pair_density": 0.0,
+            "pair_avg_degree": 0.0,
+            "chi2": 0.0,
+            "psi": 0.0,
+            "pvalue": 1.0,
+            "mad": 0.0,
+            "digit_hist": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "top_nodes": [
+          [
+            "47665",
+            "48400"
+          ],
+          [
+            "294",
+            "49676"
+          ],
+          [
+            "51219",
+            "48554"
+          ]
+        ]
+      },
+      "thresholded": {
+        "alerted_nodes": 4984,
+        "subgraph": {
+          "size": 4984,
+          "edges": 658079,
+          "density": 132.03832263242376,
+          "avg_degree": 264.0766452648475,
+          "density_ratio": 5.9801897104416435,
+          "pairs": 28470,
+          "pair_density": 5.712279293739968,
+          "pair_avg_degree": 11.424558587479936,
+          "chi2": 34101.09386491923,
+          "psi": 6.8421135363000065,
+          "pvalue": 0.0,
+          "mad": 0.022282215744524967,
+          "digit_hist": [
+            231505,
+            118233,
+            59479,
+            76831,
+            69282,
+            30465,
+            24754,
+            21623,
+            25907
+          ]
+        }
+      }
+    },
+    "D-only": {
+      "runtime_sec": 3092.590034599998,
+      "raw": {
+        "alerted_nodes": 11,
+        "subgraphs": [
+          {
+            "size": 3,
+            "edges": 52810,
+            "density": 17603.333333333332,
+            "avg_degree": 35206.666666666664,
+            "density_ratio": 797.2781747806272,
+            "pairs": 2,
+            "pair_density": 0.6666666666666666,
+            "pair_avg_degree": 1.3333333333333333,
+            "chi2": 4135.938860825384,
+            "psi": 1378.6462869417946,
+            "pvalue": 0.0,
+            "mad": 0.023370164835422647,
+            "digit_hist": [
+              14100,
+              14573,
+              5587,
+              5398,
+              3888,
+              3186,
+              2775,
+              1986,
+              1317
+            ]
+          },
+          {
+            "size": 2,
+            "edges": 14709,
+            "density": 7354.5,
+            "avg_degree": 14709.0,
+            "density_ratio": 333.0950011223702,
+            "pairs": 1,
+            "pair_density": 0.5,
+            "pair_avg_degree": 1.0,
+            "chi2": 18004.862607520365,
+            "psi": 9002.431303760182,
+            "pvalue": 0.0,
+            "mad": 0.11219358962054223,
+            "digit_hist": [
+              11854,
+              954,
+              833,
+              417,
+              335,
+              121,
+              69,
+              72,
+              54
+            ]
+          },
+          {
+            "size": 6,
+            "edges": 34009,
+            "density": 5668.166666666667,
+            "avg_degree": 11336.333333333334,
+            "density_ratio": 256.7187412054001,
+            "pairs": 6,
+            "pair_density": 1.0,
+            "pair_avg_degree": 2.0,
+            "chi2": 42305.89272217449,
+            "psi": 7050.982120362415,
+            "pvalue": 0.0,
+            "mad": 0.07745444006561888,
+            "digit_hist": [
+              4617,
+              5915,
+              1798,
+              14058,
+              3442,
+              797,
+              604,
+              2082,
+              696
+            ]
+          }
+        ],
+        "top_nodes": [
+          [
+            "20",
+            "124",
+            "48281"
+          ],
+          [
+            "3",
+            "48399"
+          ],
+          [
+            "12",
+            "13",
+            "27",
+            "28",
+            "294",
+            "48290"
+          ]
+        ]
+      },
+      "thresholded": {
+        "alerted_blocks": [
+          1,
+          2,
+          3
+        ],
+        "alerted_nodes": 11
+      }
+    }
+  }
+}

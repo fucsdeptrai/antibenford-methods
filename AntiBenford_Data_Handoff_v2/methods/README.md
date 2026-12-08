@@ -8,6 +8,7 @@ Thư mục này chứa bốn phương pháp tìm subgraph dày dùng để so s�
 | `run_Holoscope.py` | HoloScope | Synthetic (Hình 2), runtime Ethereum (Hình 5b) |
 | `run_flowscope.py` | FlowScope | Ethereum (mục 4.3), runtime (Hình 5b) |
 | `run_fraudar.py` | Fraudar | Không có trong paper |
+| `run_ablations.py` | Benford-only, Density-only (ablation của AntiBenford) | Không có trong paper |
 | `_common.py` | Đọc CSV, dựng ma trận, đo runtime, ghi kết quả | |
 
 Mỗi file `run_*.py` chứa nguyên văn code thuật toán của tác giả trong các khối `# ORIGINAL: ...`. Khối `# RUNNER` ở cuối file chỉ đọc và ghi dữ liệu, không có logic thuật toán.
@@ -21,6 +22,8 @@ python AntiBenford_Data_Handoff_v2/methods/run_fraudar.py
 python AntiBenford_Data_Handoff_v2/methods/run_Holoscope.py synthetic_size80
 python AntiBenford_Data_Handoff_v2/methods/run_eigenspokes.py
 python AntiBenford_Data_Handoff_v2/methods/run_flowscope.py data/ethereum_clean.csv
+python AntiBenford_Data_Handoff_v2/methods/run_ablations.py                      # benford_only + density_only
+python AntiBenford_Data_Handoff_v2/methods/run_ablations.py --method density_only data/ethereum_clean.csv
 ```
 
 Mỗi bộ dữ liệu ghi ra `results/<method>/<dataset>/` ba file:
@@ -39,6 +42,7 @@ Tham số chung là `-k` (số khối, mặc định 3), `--output-root` và `--
 | HoloScope | Shenghua Liu, Bryan Hooi, Christos Faloutsos. *HoloScope: Topology-and-Spike Aware Fraud Detection*. CIKM 2017. | Shenghua Liu và nhóm BGT-M (spartan2) |
 | EigenSpokes | B. Aditya Prakash, Ashwin Sridharan, Mukund Seshadri, Sridhar Machiraju, Christos Faloutsos. *EigenSpokes: Surprising Patterns and Scalable Community Chipping in Large Graphs*. PAKDD 2010. | Nhóm BGT-M (spartan2) |
 | FlowScope | Xiangfeng Li, Shenghua Liu, Zifeng Li, Xiaotian Han, Chuan Shi, Bryan Hooi, He Huang, Xueqi Cheng. *FlowScope: Spotting Money Laundering Based on Graphs*. AAAI 2020. | Nhóm BGT-M (spartan2) |
+| Benford-only, Density-only | Ablation của Tianyi Chen, Charalampos E. Tsourakakis. *AntiBenford Subgraphs: Unsupervised Anomaly Detection in Financial Networks*. KDD 2022. | Code tính điểm và peeling: Tianyi Chen, Charalampos E. Tsourakakis (`tsourakakis-lab/antibenford-subgraphs`) |
 
 ## Nguồn gốc code
 
@@ -99,6 +103,23 @@ spartan2 là thư viện `https://github.com/BGT-M/spartan2`, lấy ở commit `
   - `flowscopeFraudDect.py`: `fc05603978a5e1b5aad375caf2effed6fc961efa79c072653ecf31f4e1a26eaf`
   - `mytools/MinTree.py`: `d27a71d46f49d1eaaffa1da1fd3b522648b6e321fa935f01acce9646a6ebaec5`
 
+### Benford-only, Density-only (`run_ablations.py`)
+
+- Nguồn: repo của tác giả AntiBenford `https://github.com/tsourakakis-lab/antibenford-subgraphs`, commit `1057e46`. Hai ablation dùng lại đúng engine của AntiBenford: điểm nút `node_chisquare` và greedy peeling `several_peel_weighted` → `init_heap_dict_weighted` → `peel_by_edge` trên `FibonacciHeap`. Bản C++ `DSD_cpp/` của repo không được dùng.
+- Bản vá:
+  - **Sửa lỗi thuật toán** trong `several_peel_weighted`: giữa hai lượt peeling, bản gốc bỏ cạnh nếu `set(pair) & set(results[1])` khác rỗng. `pair` chứa cả trọng số, nên trọng số `1.0` bằng node id `1`. Với trọng số đơn vị (Density-only), khi nút 1 thuộc khối đầu thì mọi cạnh còn lại bị xóa. Trên `synthetic_size20`, bản gốc xóa cả 259 cạnh còn lại rồi chia cho 0 ở lượt 2. Đã đổi thành `set(pair[:-1])`.
+  - `several_peel_weighted`: dừng vòng lặp khi hết cạnh. Bản gốc gọi `peel_by_edge` trên đồ thị rỗng và chia cho 0, xảy ra khi khối đầu đã lấy hết đồ thị.
+  - Hiệu năng, không đổi kết quả: `Node.motif_list` đổi từ list sang dict (giữ thứ tự chèn) để xóa cạnh O(1) thay vì `list.remove` O(bậc). Bản gốc tốn O(Σ bậc²), khoảng 4·10¹⁰ trên Ethereum. Hai dòng dùng nó trong `init_heap_dict_weighted` và `peel_by_edge` đổi theo (`append` → gán khóa, `remove`/`ValueError` → `del`/`KeyError`). `set(results[1])` được tính một lần thay vì cho mỗi cạnh. Đã kiểm tra trên synthetic_size20, synthetic_size50 và hai bộ fixed-price, với cả trọng số đơn vị và trọng số AntiBenford √(s(u)s(v)): `peel_by_edge` bản vá trả về cùng tập nút, cùng thứ tự và cùng mật độ như bản gốc.
+  - Import `FibonacciHeap` thay bằng lớp dán vào file. Bỏ các import không dùng: networkx, matplotlib, random, pandas.
+- Hàm đã xóa:
+  - `fibheap.py`: `FibonacciHeap.find_min`, `FibonacciHeap.merge`.
+  - `peel_by_motif.py`: `init_heap_and_dict`, `peel_by_motif`, `kl_divergence`, `multipass_greedy_peel`.
+  - `utils.py`: mọi hàm trừ `get_start_digit`.
+- SHA-256 bản gốc:
+  - `peel_by_motif.py`: `031863e680fdb5f342f1f34dc3c4252df892471c982cc174d559e4e2edaaabd4`
+  - `fibheap.py`: `fca838c3db06df1bd89961d3c5ef395b87f7c1ae2491c7815564538643807fa9`
+  - `utils.py`: `ef39107430cb37d53f585eeef7063173fe8f2c8cf9499080afb8cd5db1ef80ee`
+
 ## Thiết lập và hành vi cần biết khi so sánh
 
 - **Fraudar**:
@@ -112,4 +133,11 @@ spartan2 là thư viện `https://github.com/BGT-M/spartan2`, lấy ở commit `
 - **FlowScope**:
   - Dựng đầu vào theo tutorial chính thức của spartan2. Cạnh có trọng số bằng tổng số tiền, cả hai tầng A→M và M→C dùng cùng ma trận tài khoản × tài khoản, `alpha=4`, `maxsize=-1`.
   - Trên synthetic, đồ thị là hai phía (user chỉ gửi, object chỉ nhận), nên tầng giữa M rỗng và khối trả về A ∪ C, tức toàn bộ nút. `run_info.json` ghi `n_middle = 0` cho các khối này.
+- **Benford-only / Density-only**:
+  - Đồ thị vô hướng, mỗi giao dịch là một cạnh (giao dịch lặp giữa hai tài khoản là cạnh song song), giống AntiBenford.
+  - Benford-only (`results/benford_only/`): điểm s(u) là χ² của chữ số đầu các giao dịch của u so với Benford, 8 bậc tự do, như bước 1 của AntiBenford. Nút được cảnh báo khi p-value < `--alpha`/n (Bonferroni, mặc định 0.05). `predictions.csv` là danh sách nút xếp theo s(u) giảm dần, `rank` là thứ hạng nút. Không dùng cấu trúc đồ thị, nên không có "cụm".
+  - Density-only (`results/density_only/`): `several_peel_weighted` với điểm mọi nút bằng 1, nên mọi cạnh nặng 1. Đây là greedy densest-subgraph trên cùng engine của AntiBenford, top-k khối. Mặc định báo mọi khối như các baseline khác. `--min-density-ratio r` chỉ giữ khối có e(S)/|S| ≥ r·e(V)/|V|.
+  - Trên synthetic, Density-only trả về toàn đồ thị ở size ≥ 50 (1 khối), vì cụm bất thường thưa hơn trung bình đồ thị. Hành vi này cùng loại với Fraudar.
+  - `run_info.json` ghi cho mỗi khối (và cho tập nút cảnh báo của Benford-only): số cạnh cảm sinh, mật độ, χ², ψ = χ²/|S|, p-value và histogram chữ số 1–9 (`digit_hist`) để vẽ biểu đồ.
+  - `runtime_sec` không gồm phần tính thống kê ghi vào `run_info.json`.
 - **Runtime** tính từ sau khi đọc CSV đến khi có tập nút dự đoán, theo đúng quy ước bàn giao. `--seed` cố định vector khởi tạo của ARPACK, nên chạy lại cho cùng kết quả.
