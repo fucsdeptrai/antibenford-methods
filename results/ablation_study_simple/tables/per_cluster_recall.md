@@ -1,0 +1,34 @@
+| Dataset | Method | Mode | Recall digit-1 cluster | digit-2 | digit-3 | F1 |
+|---|---|---|---|---|---|---|
+| Syn-20 | AB | raw | 1.00 | 1.00 | 1.00 | 0.202 |
+| Syn-20 | AB-thm2 | raw | 1.00 | 1.00 | 1.00 | 0.202 |
+| Syn-20 | B-only | raw | 1.00 | 1.00 | 1.00 | 0.202 |
+| Syn-20 | D-only | raw | 1.00 | 1.00 | 1.00 | 0.200 |
+| Syn-50 | AB | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-50 | AB-thm2 | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-50 | B-only | raw | 0.94 | 1.00 | 1.00 | 0.980 |
+| Syn-50 | D-only | raw | 1.00 | 1.00 | 1.00 | 0.385 |
+| Syn-80 | AB | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-80 | AB-thm2 | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-80 | B-only | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-80 | D-only | raw | 1.00 | 1.00 | 1.00 | 0.500 |
+| Syn-110 | AB | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-110 | AB-thm2 | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-110 | B-only | raw | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-110 | D-only | raw | 1.00 | 1.00 | 1.00 | 0.579 |
+| Syn-20 | AB | thresholded | 0.00 | 0.00 | 0.00 | 0.000 |
+| Syn-20 | AB-thm2 | thresholded | 0.00 | 0.00 | 0.00 | 0.000 |
+| Syn-20 | B-only | thresholded | 0.00 | 0.05 | 0.15 | 0.125 |
+| Syn-20 | D-only | thresholded | 0.00 | 0.00 | 0.00 | 0.000 |
+| Syn-50 | AB | thresholded | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-50 | AB-thm2 | thresholded | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-50 | B-only | thresholded | 0.54 | 1.00 | 1.00 | 0.917 |
+| Syn-50 | D-only | thresholded | 0.00 | 0.00 | 0.00 | 0.000 |
+| Syn-80 | AB | thresholded | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-80 | AB-thm2 | thresholded | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-80 | B-only | thresholded | 0.99 | 1.00 | 1.00 | 0.998 |
+| Syn-80 | D-only | thresholded | 0.00 | 0.00 | 0.00 | 0.000 |
+| Syn-110 | AB | thresholded | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-110 | AB-thm2 | thresholded | 1.00 | 1.00 | 1.00 | 1.000 |
+| Syn-110 | B-only | thresholded | 1.00 | 1.00 | 1.00 | 0.998 |
+| Syn-110 | D-only | thresholded | 0.00 | 0.00 | 0.00 | 0.000 |

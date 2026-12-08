@@ -1,0 +1,26 @@
+Finding maximum subgraph density (naive version using BBST)...
+initialized parameters for iteration 1
+Time for reading input and initialization: 487 ms
+Sum of weights: 154886487, number of nodes:779237  1007576
+Max density AT iteration 1: 1542.04
+Max density until iteration 1: 1542.04, size:46
+Avg time per iteration: 2653 ms
+Total time: 3140 ms
+        4.12 real         2.49 user         0.12 sys
+           156811264  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               19528  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                8215  involuntary context switches
+         19604744861  instructions retired
+          7825411388  cycles elapsed
+           161612256  peak memory footprint

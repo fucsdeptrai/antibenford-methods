@@ -1,0 +1,23 @@
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/scipy/stats/_continuous_distns.py:8255: RuntimeWarning: divide by zero encountered in scalar divide
+  return ndata / np.sum(np.log((data - location) / scale))
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/scipy/stats/_continuous_distns.py:8278: RuntimeWarning: invalid value encountered in scalar subtract
+  return dL_dLocation(shape, location) - dL_dScale(shape, scale)
+[holoscope] eth_jan2018: 17 nodes in 3 block(s) [1, 12, 4] runtime=372.305s -> /Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/holoscope/eth_jan2018
+      379.61 real       344.91 user        12.81 sys
+          1834057728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              784245  page reclaims
+                 132  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 946  voluntary context switches
+              659187  involuntary context switches
+       4513469920122  instructions retired
+       1097378024235  cycles elapsed
+          1966672320  peak memory footprint

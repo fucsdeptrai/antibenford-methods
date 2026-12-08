@@ -1,0 +1,19 @@
+[fraudar] eth_jan2019: 2243 nodes in 3 block(s) [272, 764, 1457] runtime=177.759s -> /Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/fraudar/eth_jan2019
+      188.48 real       143.56 user        20.94 sys
+          3176054784  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4746942  page reclaims
+                 132  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 730  voluntary context switches
+              440319  involuntary context switches
+       1732723825533  instructions retired
+        500176773289  cycles elapsed
+          4436316024  peak memory footprint

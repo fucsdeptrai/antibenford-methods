@@ -1,0 +1,129 @@
+{
+  "ground_truth_node_count": 540,
+  "ground_truth_positive_count": 60,
+  "ground_truth_negative_count": 480,
+  "predicted_unique_node_count": 535,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 60,
+  "fp": 475,
+  "fn": 0,
+  "precision": 0.11214953271028037,
+  "recall": 1.0,
+  "f1": 0.20168067226890757,
+  "false_positive_rate": 0.9895833333333334,
+  "false_positive_nodes": 475,
+  "alert_count": 535,
+  "has_positive_ground_truth": true,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0
+  },
+  "runtime_sec": 0.10062191588804126,
+  "subgraphs": [
+    {
+      "rank": 1,
+      "top_nodes": [
+        "u_c0_000",
+        "o_c0_000",
+        "o_c0_001",
+        "o_c0_002",
+        "o_c0_003",
+        "o_c0_004",
+        "o_c0_005",
+        "o_c0_006",
+        "o_c0_007",
+        "o_c0_008"
+      ],
+      "size": 527,
+      "edges": 15450,
+      "density": 29.316888045540797,
+      "avg_degree": 58.63377609108159,
+      "density_ratio": 0.9772296015180265,
+      "pairs": 15450,
+      "pair_density": 29.316888045540797,
+      "pair_avg_degree": 58.63377609108159,
+      "chi2": 8.04932437572106,
+      "psi": 0.015273860295485883,
+      "pvalue": 0.42866686101005386,
+      "mad": 0.001982671473426926,
+      "digit_hist": [
+        4675,
+        2804,
+        1943,
+        1434,
+        1213,
+        1052,
+        879,
+        753,
+        697
+      ]
+    },
+    {
+      "rank": 2,
+      "top_nodes": [
+        "u_c4_011",
+        "o_c3_006",
+        "o_c5_034",
+        "u_c5_038",
+        "u_c5_039",
+        "o_c5_013"
+      ],
+      "size": 6,
+      "edges": 8,
+      "density": 1.3333333333333333,
+      "avg_degree": 2.6666666666666665,
+      "density_ratio": 0.04444444444444444,
+      "pairs": 8,
+      "pair_density": 1.3333333333333333,
+      "pair_avg_degree": 2.6666666666666665,
+      "chi2": 5.513631314897643,
+      "psi": 0.9189385524829405,
+      "pvalue": 0.7015292953323244,
+      "mad": 0.07824916771548054,
+      "digit_hist": [
+        4,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "rank": 3,
+      "top_nodes": [
+        "u_c6_003",
+        "o_c4_039"
+      ],
+      "size": 2,
+      "edges": 1,
+      "density": 0.5,
+      "avg_degree": 1.0,
+      "density_ratio": 0.016666666666666666,
+      "pairs": 1,
+      "pair_density": 0.5,
+      "pair_avg_degree": 1.0,
+      "chi2": 4.678873587267573,
+      "psi": 2.3394367936337863,
+      "pvalue": 0.7912820956335636,
+      "mad": 0.1830908313209597,
+      "digit_hist": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

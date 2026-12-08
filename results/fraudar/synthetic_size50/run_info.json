@@ -1,0 +1,40 @@
+{
+  "method": "fraudar",
+  "dataset": "synthetic_size50",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/synthetic_size50.csv",
+  "n_transactions": 20347,
+  "runtime_sec": 0.08060949994251132,
+  "runtime_sec_wall": 0.08060949994251132,
+  "params": {
+    "weighting": "log",
+    "blocks": 3,
+    "matrix_shape": [
+      315,
+      315
+    ],
+    "nnz": 20347,
+    "source": "FRAUDAR v1.1, Bryan Hooi (camo.zip)"
+  },
+  "blocks": [
+    {
+      "score": 7.603882537068083,
+      "n_rows": 315,
+      "n_cols": 315,
+      "n_new_nodes": 630
+    },
+    {
+      "score": 0.0,
+      "n_rows": 315,
+      "n_cols": 315,
+      "n_new_nodes": 0
+    },
+    {
+      "score": 0.0,
+      "n_rows": 315,
+      "n_cols": 315,
+      "n_new_nodes": 0
+    }
+  ],
+  "n_predicted_nodes": 630,
+  "python": "3.11.9"
+}

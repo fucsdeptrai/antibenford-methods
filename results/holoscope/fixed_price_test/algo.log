@@ -1,0 +1,297 @@
+initial...
+Considering +[topology] 
+matrix size: 700 x 101	#edges: 5850.0
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+::::Finish Init @  0.004609334282577038
+fast greedy algorithm ...
+process 1-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+....................................................................................
+*** *** shaving opt size: 250
+*** *** shaving opt value: 1.8308726306987584
+=== === improved opt size: 250
+=== === improved opt value: 1.8308726306987584
+process 2-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+............................................................
+*** *** shaving opt size: 120
+*** *** shaving opt value: 0.6845661083583098
+process 3-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+...........................................................
+*** *** shaving opt size: 117
+*** *** shaving opt value: 0.7189328480994857
+process 4-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.....................................................
+*** *** shaving opt size: 105
+*** *** shaving opt value: 0.6893146000596511
+process 5-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+......................................................
+*** *** shaving opt size: 108
+*** *** shaving opt value: 0.6586890890779948
+process 6-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.......................................................
+*** *** shaving opt size: 110
+*** *** shaving opt value: 0.6317751475174369
+process 7-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.......................................................
+*** *** shaving opt size: 109
+*** *** shaving opt value: 0.6109364175296926
+process 8-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.....................................................
+*** *** shaving opt size: 106
+*** *** shaving opt value: 0.6114021997627407
+process 9-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+......................................................
+*** *** shaving opt size: 108
+*** *** shaving opt value: 0.6203032323761084
+process 10-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.............................................................
+*** *** shaving opt size: 121
+*** *** shaving opt value: 0.7104653728103854
+::::Finish Algorithm @  0.27764879213646054
+removing 250 rows from graph
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+::::Finish Init @  0.004492291249334812
+fast greedy algorithm ...
+process 1-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+..........................................................................................
+*** *** shaving opt size: 450
+*** *** shaving opt value: 2.2746807212866433
+=== === improved opt size: 450
+=== === improved opt value: 2.2746807212866433
+process 2-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+............................................................................................
+*** *** shaving opt size: 92
+*** *** shaving opt value: 0.5183946265590608
+process 3-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+...................................................................................................
+*** *** shaving opt size: 99
+*** *** shaving opt value: 0.5711136056388606
+process 4-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+...............................................................................................
+*** *** shaving opt size: 95
+*** *** shaving opt value: 0.5356932270134048
+process 5-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+....................................................
+*** *** shaving opt size: 103
+*** *** shaving opt value: 0.5267145999889677
+process 6-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+........................................................................................
+*** *** shaving opt size: 88
+*** *** shaving opt value: 0.487362025098977
+process 7-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.....................................................................................
+*** *** shaving opt size: 85
+*** *** shaving opt value: 0.48902610558422127
+process 8-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+............................................................................................
+*** *** shaving opt size: 92
+*** *** shaving opt value: 0.4955476156195119
+process 9-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+................................................................................................
+*** *** shaving opt size: 96
+*** *** shaving opt value: 0.5208874201264325
+process 10-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+..................................................................................................
+*** *** shaving opt size: 98
+*** *** shaving opt value: 0.49865661779107257
+::::Finish Algorithm @  0.28437524987384677
+removing 450 rows from graph
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+initial...
+Considering +[topology] 
+matrix size: 700 x 101	#edges: 5850.0
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+::::Finish Init @  0.004412499722093344
+fast greedy algorithm ...
+process 1-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+....................................................................................
+*** *** shaving opt size: 250
+*** *** shaving opt value: 1.8308726306987584
+=== === improved opt size: 250
+=== === improved opt value: 1.8308726306987584
+process 2-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+............................................................
+*** *** shaving opt size: 120
+*** *** shaving opt value: 0.6845661083583098
+process 3-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+...........................................................
+*** *** shaving opt size: 117
+*** *** shaving opt value: 0.7189328480994857
+process 4-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.....................................................
+*** *** shaving opt size: 105
+*** *** shaving opt value: 0.6893146000596511
+process 5-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+......................................................
+*** *** shaving opt size: 108
+*** *** shaving opt value: 0.6586890890779948
+process 6-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.......................................................
+*** *** shaving opt size: 110
+*** *** shaving opt value: 0.6317751475174369
+process 7-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.......................................................
+*** *** shaving opt size: 109
+*** *** shaving opt value: 0.6109364175296926
+process 8-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.....................................................
+*** *** shaving opt size: 106
+*** *** shaving opt value: 0.6114021997627407
+process 9-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+......................................................
+*** *** shaving opt size: 108
+*** *** shaving opt value: 0.6203032323761084
+process 10-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.............................................................
+*** *** shaving opt size: 121
+*** *** shaving opt value: 0.7104653728103854
+::::Finish Algorithm @  0.28062875010073185
+removing 250 rows from graph
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+::::Finish Init @  0.0039704591035842896
+fast greedy algorithm ...
+process 1-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+..........................................................................................
+*** *** shaving opt size: 450
+*** *** shaving opt value: 2.2746807212866433
+=== === improved opt size: 450
+=== === improved opt value: 2.2746807212866433
+process 2-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+............................................................................................
+*** *** shaving opt size: 92
+*** *** shaving opt value: 0.5183946265590608
+process 3-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+...................................................................................................
+*** *** shaving opt size: 99
+*** *** shaving opt value: 0.5711136056388606
+process 4-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+...............................................................................................
+*** *** shaving opt size: 95
+*** *** shaving opt value: 0.5356932270134048
+process 5-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+....................................................
+*** *** shaving opt size: 103
+*** *** shaving opt value: 0.5267145999889677
+process 6-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+........................................................................................
+*** *** shaving opt size: 88
+*** *** shaving opt value: 0.487362025098977
+process 7-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+.....................................................................................
+*** *** shaving opt size: 85
+*** *** shaving opt value: 0.48902610558422127
+process 8-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+............................................................................................
+*** *** shaving opt size: 92
+*** *** shaving opt value: 0.4955476156195119
+process 9-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+................................................................................................
+*** *** shaving opt size: 96
+*** *** shaving opt value: 0.5208874201264325
+process 10-th singular vector
+*** *** shaving ...
+set up the greedy min tree
+..................................................................................................
+*** *** shaving opt size: 98
+*** *** shaving opt value: 0.49865661779107257
+::::Finish Algorithm @  0.27130237501114607
+block1: 
+	objective value 1.8308726306987584
+	Node size: 250 x 1, edge size 250.0
+	Row and nonzero columns 250 x 101, edge size: 2250.0 with camouflage.
+block2: 
+	objective value 2.2746807212866433
+	Node size: 450 x 1, edge size 47.0
+	Row and nonzero columns 450 x 100, edge size: 3600.0 with camouflage.

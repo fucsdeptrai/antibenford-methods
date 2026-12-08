@@ -1,0 +1,61 @@
+{
+  "ground_truth_node_count": 801,
+  "ground_truth_positive_count": 0,
+  "ground_truth_negative_count": 801,
+  "predicted_unique_node_count": 801,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 0,
+  "fp": 801,
+  "fn": 0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "false_positive_rate": 1.0,
+  "false_positive_nodes": 801,
+  "alert_count": 801,
+  "has_positive_ground_truth": false,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {},
+  "runtime_sec": 0.02052779123187065,
+  "subgraphs": [
+    {
+      "rank": 1,
+      "top_nodes": [
+        "normal_user_0000",
+        "normal_merchant_074",
+        "normal_merchant_088",
+        "normal_merchant_087",
+        "normal_merchant_081",
+        "normal_merchant_062",
+        "normal_merchant_021",
+        "normal_merchant_036",
+        "normal_merchant_044",
+        "pho_shop_50k"
+      ],
+      "size": 801,
+      "edges": 5850,
+      "density": 7.303370786516854,
+      "avg_degree": 14.606741573033707,
+      "density_ratio": 1.0,
+      "pairs": 5850,
+      "pair_density": 7.303370786516854,
+      "pair_avg_degree": 14.606741573033707,
+      "chi2": 105.06186373523639,
+      "psi": 0.1311633754497333,
+      "pvalue": 3.9285239893356805e-19,
+      "mad": 0.009103735808002262,
+      "digit_hist": [
+        1647,
+        985,
+        660,
+        558,
+        663,
+        392,
+        357,
+        321,
+        267
+      ]
+    }
+  ]
+}

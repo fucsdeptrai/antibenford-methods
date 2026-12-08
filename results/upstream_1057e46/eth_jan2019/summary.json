@@ -1,0 +1,128 @@
+{
+  "input": "eth_jan2019.csv",
+  "transactions": 6128061,
+  "wallets": 2199347,
+  "undirected_edges": 3281213,
+  "digit_counts": [
+    2247306,
+    857265,
+    592121,
+    452653,
+    651435,
+    427489,
+    393655,
+    227504,
+    278633
+  ],
+  "global_chi2": 291722.42058599315,
+  "global_psi": 0.13264047036961113,
+  "matches_author_pairs": true,
+  "matches_author_weights": false,
+  "different_weight_edges": 3230268,
+  "max_integer_weight_difference": 47,
+  "solver_iterations_per_cluster": 5,
+  "clusters": [
+    {
+      "rank": 1,
+      "wallets": 91,
+      "transactions": 18105,
+      "chi_square": 128371.75797529722,
+      "psi": 1410.6786590692002,
+      "transactions_per_wallet": 198.95604395604394,
+      "weighted_density": 1934.36263736,
+      "digit_counts": [
+        973,
+        98,
+        71,
+        16003,
+        219,
+        593,
+        35,
+        12,
+        101
+      ]
+    },
+    {
+      "rank": 2,
+      "wallets": 333,
+      "transactions": 4347,
+      "chi_square": 4265.374941543637,
+      "psi": 12.8089337583893,
+      "transactions_per_wallet": 13.054054054054054,
+      "weighted_density": 1525.34234234,
+      "digit_counts": [
+        1092,
+        214,
+        632,
+        193,
+        1001,
+        82,
+        981,
+        114,
+        38
+      ]
+    },
+    {
+      "rank": 3,
+      "wallets": 45,
+      "transactions": 1492,
+      "chi_square": 2848.0335344896057,
+      "psi": 63.28963409976902,
+      "transactions_per_wallet": 33.15555555555556,
+      "weighted_density": 1180.42222222,
+      "digit_counts": [
+        90,
+        26,
+        474,
+        652,
+        82,
+        38,
+        73,
+        56,
+        1
+      ]
+    },
+    {
+      "rank": 4,
+      "wallets": 42,
+      "transactions": 343,
+      "chi_square": 2548.4322106919662,
+      "psi": 60.67695739742777,
+      "transactions_per_wallet": 8.166666666666666,
+      "weighted_density": 1082.02380952,
+      "digit_counts": [
+        4,
+        1,
+        2,
+        1,
+        273,
+        58,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "rank": 5,
+      "wallets": 26,
+      "transactions": 5546,
+      "chi_square": 8170.6749926674465,
+      "psi": 314.2567304872095,
+      "transactions_per_wallet": 213.30769230769232,
+      "weighted_density": 956.692307692,
+      "digit_counts": [
+        2908,
+        352,
+        215,
+        122,
+        1924,
+        7,
+        4,
+        8,
+        6
+      ]
+    }
+  ],
+  "elapsed_sec": 79.82,
+  "peak_rss_bytes": 174981120
+}

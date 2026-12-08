@@ -1,0 +1,19 @@
+[density_only] eth_jan2019_week: 11 nodes in 3 block(s) [6, 3, 2] runtime=60.481s -> /Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/density_only/eth_jan2019_week
+       63.47 real        62.17 user         0.79 sys
+          1552089088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              206518  page reclaims
+                  76  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1096  voluntary context switches
+               18545  involuntary context switches
+        609482420922  instructions retired
+        194359192890  cycles elapsed
+          1419511464  peak memory footprint

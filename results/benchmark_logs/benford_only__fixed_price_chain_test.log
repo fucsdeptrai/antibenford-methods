@@ -1,0 +1,1 @@
+[benford_only] fixed_price_chain_test: 20 nodes in 20 block(s) [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] runtime=0.108s -> /Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/benford_only/fixed_price_chain_test

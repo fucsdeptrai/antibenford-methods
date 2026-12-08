@@ -1,0 +1,13 @@
+{
+  "dataset": "eth2019_1month.edgelist",
+  "nodes": 2199347,
+  "undirected_edges": 3281213,
+  "iterations": 1,
+  "clusters_requested": 1,
+  "total_weight": 424490896,
+  "initialization_sec": 1.404,
+  "peeling_sec": 37.842,
+  "solver_elapsed_sec": 41.83,
+  "peak_rss_bytes": 452706304,
+  "cluster_nodes": 83
+}

@@ -1,0 +1,144 @@
+--- run_flowscope.py
++++ run_flowscope.py
+@@ -14,6 +14,8 @@
+ Usage (from repo root):
+   python AntiBenford_Data_Handoff_v2/methods/run_flowscope.py data/ethereum_clean.csv
+ """
++from scipy import sparse
++
+ from _common import NodeView, base_parser, run_all
+ 
+ 
+@@ -47,8 +49,8 @@
+ 
+     # return the renewed value of degrees[idx]
+     def changeVal(self, idx, delta):
+-        idx = self.checktype(idx)
+-        delta = self.checktype(delta)
++        idx = int(idx)
++        delta = float(delta)
+         cur = self.numBranches + idx
+         if self.nodes[cur] == float('inf'):
+             return float('inf')
+@@ -65,8 +67,8 @@
+ 
+     # return the renewed value of degrees[idx]
+     def setVal (self, idx, new_value):
+-        idx = self.checktype(idx)
+-        new_value = self.checktype(new_value)
++        idx = int(idx)
++        new_value = float(new_value)
+         cur = self.numBranches + idx
+         if self.nodes[cur] == float('inf'):
+             return float('inf')
+@@ -128,16 +130,23 @@
+ # [REMOVED import] `from ...util.basicutil import param_default`: imported but never used
+ # [REMOVED import] `from ...backend import STensor`: imported but never used
+ 
+-def del_block(M, rowSet ,colSet):
+-    M = M.tolil()
++def del_block(matrix, row_set, column_set):
++    entries = matrix.tocoo(copy=False)
++    active_rows = np.ones(matrix.shape[0], dtype=bool)
++    active_cols = np.ones(matrix.shape[1], dtype=bool)
++    active_rows[list(row_set)] = False
++    active_cols[list(column_set)] = False
++    keep = active_rows[entries.row] & active_cols[entries.col]
++    return sparse.csr_matrix(
++        (entries.data[keep], (entries.row[keep], entries.col[keep])), shape=matrix.shape
++    )
+ 
+-    (rs, cs) = M.nonzero()
+-    for i in range(len(rs)):
+-        if rs[i] in rowSet or cs[i] in colSet:
+-            M[rs[i], cs[i]] = 0
+-    return M.tolil()
+ 
++def row_entries(matrix, row):
++    start, stop = matrix.indptr[row:row + 2]
++    return zip(matrix.indices[start:stop], matrix.data[start:stop])
+ 
++
+ class FlowScope( DMmodel ):
+     '''Anomaly detection base on contrastively dense subgraphs, considering
+     topological, temporal, and categorical (e.g. rating scores) signals, or
+@@ -212,8 +221,8 @@
+         self.mcurlist = []
+         self.mtranslist = []
+         for i in range(len(self.graphlist)):
+-            self.mcurlist.append(self.graphlist[i].graph_tensor._data.copy().tocsr().tolil().astype(np.float64))
+-            self.mtranslist.append(self.graphlist[i].graph_tensor._data.copy().tocsr().tolil().transpose()) 
++            self.mcurlist.append(self.graphlist[i].graph_tensor._data.tocsr())
++            self.mtranslist.append(self.graphlist[i].graph_tensor._data.transpose().tocsr()) 
+     
+     
+     def initGreedy(self):
+@@ -270,11 +279,11 @@
+     def updateConnNode(self, mold, index, mindelta):
+         if mold == 0:
+             # update  the  weight of connected nodes
+-            for j in self.mcurlist[0].rows[mindelta]:  # A
++            for j, edge_amount in row_entries(self.mcurlist[0], mindelta):  # A
+                 
+                 if self.deltaslist[0][j] == -1:
+                     continue
+-                new_md1 = self.deltaslist[0][j] - self.mcurlist[0][mindelta, j]
++                new_md1 = self.deltaslist[0][j] - edge_amount
+                 tempmin = min(self.deltaslist[0][j], self.deltaslist[1][j])
+                 if (new_md1) < tempmin:  # if in-degree know is the smallist one, update the curScore1
+                     self.curScorelist[0] -= (tempmin - new_md1)
+@@ -294,11 +303,11 @@
+ 
+         elif mold == 2:   # C
+             # update mD1, mD2, and mid_tree
+-            for i in self.mtranslist[-1].rows[mindelta]:
++            for i, edge_amount in row_entries(self.mtranslist[-1], mindelta):
+                 if self.deltaslist[-1][i] == -1:
+                     continue
+ 
+-                new_md2 = self.deltaslist[-1][i] - self.mtranslist[-1][mindelta, i]
++                new_md2 = self.deltaslist[-1][i] - edge_amount
+                 tempmin = min(self.deltaslist[-1][i], self.deltaslist[-2][i])
+                 if (new_md2) < tempmin:
+                     self.curScorelist[-2] -= (tempmin - new_md2)
+@@ -325,11 +334,11 @@
+             self.deltaslist[2 * index - 2][mindelta] = -1
+             self.deltaslist[2 * index - 1][mindelta] = -1
+ 
+-            for j in self.mcurlist[index].rows[mindelta]:
++            for j, edge_amount in row_entries(self.mcurlist[index], mindelta):
+                 if index < (len(self.dtrees) - 2):
+                     if self.deltaslist[2 * index][j] == -1:
+                         continue
+-                    new_md1 = self.deltaslist[2 * index][j] - self.mcurlist[index][mindelta, j]
++                    new_md1 = self.deltaslist[2 * index][j] - edge_amount
+                     tempmin = min(self.deltaslist[2 * index][j], self.deltaslist[2 * index + 1][j])
+                     if (new_md1) < tempmin:  # if in-degree know is the smallist one, update the curScore1
+                         self.curScorelist[2 * index] -= (tempmin - new_md1)
+@@ -343,14 +352,14 @@
+                     new_mid_w = min(self.deltaslist[2 * index][j], self.deltaslist[2 * index + 1][j]) - self.alpha * mid_delta_value
+                     self.dtrees[index + 1].setVal(j, new_mid_w)
+                 else:
+-                    self.dtrees[index + 1].changeVal(j, -self.mcurlist[index][mindelta, j])
++                    self.dtrees[index + 1].changeVal(j, -edge_amount)
+ 
+-            for j in self.mtranslist[index - 1].rows[mindelta]:
++            for j, edge_amount in row_entries(self.mtranslist[index - 1], mindelta):
+                 if index > 1:
+                     if self.deltaslist[2 * index - 3][j] == -1:
+                         continue
+ 
+-                    new_md2 = self.deltaslist[2 * index - 3][j] - self.mtranslist[index - 1][mindelta, j]
++                    new_md2 = self.deltaslist[2 * index - 3][j] - edge_amount
+                     tempmin = min(self.deltaslist[2 * index - 3][j], self.deltaslist[2 * index - 4][j])
+                     if (new_md2) < tempmin:
+                         self.curScorelist[2 * index - 4] -= (tempmin - new_md2)
+@@ -363,7 +372,7 @@
+                     new_mid_w = min(self.deltaslist[2 * index - 3][j], self.deltaslist[2 * index - 4][j]) - self.alpha * mid_delta_value
+                     self.dtrees[index - 1].setVal(j, new_mid_w)
+                 else:
+-                    self.dtrees[index - 1].changeVal(j, -self.mtranslist[index - 1][mindelta, j])
++                    self.dtrees[index - 1].changeVal(j, -edge_amount)
+ 
+             self.sets[index] -= {mindelta}
+             self.dtrees[index].changeVal(mindelta, float('inf'))

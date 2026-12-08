@@ -1,0 +1,116 @@
+Finding maximum subgraph density (naive version using BBST)...
+initialized parameters for iteration 1
+Time for reading input and initialization: 1003 ms
+Sum of weights: 177596477898, number of nodes:1761571  2703193
+Max density AT iteration 1: 8.73285e+06
+Max density until iteration 1: 8.73285e+06, size:7
+Avg time per iteration: 12383 ms
+Total time: 13386 ms
+Max density AT iteration 2: 8.15379e+06
+Max density until iteration 2: 8.73285e+06, size:7
+Avg time per iteration: 12058 ms
+Total time: 25120 ms
+Max density AT iteration 3: 8.73285e+06
+Max density until iteration 3: 8.73285e+06, size:7
+Avg time per iteration: 12709 ms
+Total time: 39131 ms
+Max density AT iteration 4: 8.73285e+06
+Max density until iteration 4: 8.73285e+06, size:7
+Avg time per iteration: 12325 ms
+Total time: 50303 ms
+Max density AT iteration 5: 8.73285e+06
+Max density until iteration 5: 8.73285e+06, size:7
+Avg time per iteration: 12036 ms
+Total time: 61186 ms
+initialized parameters for iteration 2
+Time for reading input and initialization: 898 ms
+Sum of weights: 27482100461, number of nodes:1761571  2703193
+Max density AT iteration 1: 2.6504e+06
+Max density until iteration 1: 2.6504e+06, size:3
+Avg time per iteration: 10934 ms
+Total time: 11832 ms
+Max density AT iteration 2: 2.81675e+06
+Max density until iteration 2: 2.81675e+06, size:5
+Avg time per iteration: 11354 ms
+Total time: 23606 ms
+Max density AT iteration 3: 2.81675e+06
+Max density until iteration 3: 2.81675e+06, size:5
+Avg time per iteration: 11142 ms
+Total time: 34325 ms
+Max density AT iteration 4: 2.81675e+06
+Max density until iteration 4: 2.81675e+06, size:5
+Avg time per iteration: 11081 ms
+Total time: 45224 ms
+Max density AT iteration 5: 2.81675e+06
+Max density until iteration 5: 2.81675e+06, size:5
+Avg time per iteration: 11063 ms
+Total time: 56214 ms
+initialized parameters for iteration 3
+Time for reading input and initialization: 840 ms
+Sum of weights: 24698186801, number of nodes:1761571  2703193
+Max density AT iteration 1: 1.58083e+06
+Max density until iteration 1: 1.58083e+06, size:3
+Avg time per iteration: 10488 ms
+Total time: 11328 ms
+Max density AT iteration 2: 1.58083e+06
+Max density until iteration 2: 1.58083e+06, size:3
+Avg time per iteration: 10664 ms
+Total time: 22169 ms
+Max density AT iteration 3: 1.58083e+06
+Max density until iteration 3: 1.58083e+06, size:3
+Avg time per iteration: 10679 ms
+Total time: 32878 ms
+Max density AT iteration 4: 1.58083e+06
+Max density until iteration 4: 1.58083e+06, size:3
+Avg time per iteration: 10702 ms
+Total time: 43650 ms
+Max density AT iteration 5: 1.58083e+06
+Max density until iteration 5: 1.58083e+06, size:3
+Avg time per iteration: 10709 ms
+Total time: 54389 ms
+initialized parameters for iteration 4
+Time for reading input and initialization: 818 ms
+Sum of weights: 23633535043, number of nodes:1761571  2703193
+Max density AT iteration 1: 582439
+Max density until iteration 1: 582439, size:105
+Avg time per iteration: 10527 ms
+Total time: 11345 ms
+Max density AT iteration 2: 585596
+Max density until iteration 2: 585596, size:114
+Avg time per iteration: 10606 ms
+Total time: 22030 ms
+Max density AT iteration 3: 591972
+Max density until iteration 3: 591972, size:7
+Avg time per iteration: 10579 ms
+Total time: 32555 ms
+Max density AT iteration 4: 591548
+Max density until iteration 4: 591972, size:7
+Avg time per iteration: 10594 ms
+Total time: 43197 ms
+Max density AT iteration 5: 593056
+Max density until iteration 5: 593056, size:95
+Avg time per iteration: 10625 ms
+Total time: 53944 ms
+initialized parameters for iteration 5
+Time for reading input and initialization: 1084 ms
+Sum of weights: 16003791042, number of nodes:1761571  2703193
+Max density AT iteration 1: 487332
+Max density until iteration 1: 487332, size:15
+Avg time per iteration: 10659 ms
+Total time: 11743 ms
+Max density AT iteration 2: 510044
+Max density until iteration 2: 510044, size:19
+Avg time per iteration: 10588 ms
+Total time: 22260 ms
+Max density AT iteration 3: 499673
+Max density until iteration 3: 510044, size:19
+Avg time per iteration: 10658 ms
+Total time: 33060 ms
+Max density AT iteration 4: 509989
+Max density until iteration 4: 510044, size:19
+Avg time per iteration: 10705 ms
+Total time: 43907 ms
+Max density AT iteration 5: 510044
+Max density until iteration 5: 510044, size:19
+Avg time per iteration: 10720 ms
+Total time: 54684 ms

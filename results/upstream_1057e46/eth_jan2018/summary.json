@@ -1,0 +1,123 @@
+{
+  "commit": "1057e46a9a206ab589e3d05c606d31fbbf2ebe1b",
+  "iterations_per_search": 5,
+  "solver_integer_bits": 64,
+  "global": {
+    "transactions": 4279799,
+    "nodes": 1761571,
+    "undirected_edges": 2703193,
+    "digit_counts": [
+      1423164,
+      732383,
+      417049,
+      369028,
+      374274,
+      214120,
+      198883,
+      353621,
+      197277
+    ],
+    "chi_square": 160315.8928499907,
+    "psi": 0.09100734108928377,
+    "sum_weights": 177596477898,
+    "max_initial_weighted_degree": 134251195834,
+    "preprocess_sec": 9.211552000138909
+  },
+  "clusters": [
+    {
+      "rank": 1,
+      "nodes": 7,
+      "transactions": 5,
+      "chi_square": 32.45405068127165,
+      "psi": 4.636292954467379,
+      "digit_counts": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "paper_psi": 14.4
+    },
+    {
+      "rank": 2,
+      "nodes": 5,
+      "transactions": 17671,
+      "chi_square": 42505.620470847505,
+      "psi": 8501.124094169501,
+      "digit_counts": [
+        1291,
+        4401,
+        595,
+        9279,
+        60,
+        100,
+        115,
+        1688,
+        142
+      ],
+      "paper_psi": 7.59
+    },
+    {
+      "rank": 3,
+      "nodes": 3,
+      "transactions": 3,
+      "chi_square": 7.177161968430092,
+      "psi": 2.3923873228100305,
+      "digit_counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "paper_psi": 11.14
+    },
+    {
+      "rank": 4,
+      "nodes": 95,
+      "transactions": 1179,
+      "chi_square": 626.8346595138694,
+      "psi": 6.598259573830204,
+      "digit_counts": [
+        466,
+        432,
+        33,
+        24,
+        157,
+        26,
+        21,
+        9,
+        11
+      ],
+      "paper_psi": 35.75
+    },
+    {
+      "rank": 5,
+      "nodes": 19,
+      "transactions": 5833,
+      "chi_square": 1731.5526668794855,
+      "psi": 91.13435088839397,
+      "digit_counts": [
+        1019,
+        728,
+        1047,
+        806,
+        1015,
+        269,
+        643,
+        161,
+        145
+      ],
+      "paper_psi": 5.96
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "nodes": 6820719,
+  "input_edge_rows": 38007555,
+  "self_loops_skipped": 6,
+  "total_weight": 2382279472,
+  "initialization_sec": 31.87893,
+  "peeling_sec": 38.078455,
+  "weighted_density": 5285.1,
+  "cluster_nodes": 170,
+  "dataset": "eth2019_1year_normalized.edgelist",
+  "peak_rss_bytes": 722386944,
+  "duplicate_edge_rows_merged": 909575
+}

@@ -1,0 +1,40 @@
+{
+  "method": "eigenspokes",
+  "dataset": "fixed_price_chain_test",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/fixed_price_chain_test.csv",
+  "n_transactions": 5980,
+  "runtime_sec": 0.012999374885112047,
+  "runtime_sec_wall": 0.012999374885112047,
+  "params": {
+    "blocks": 3,
+    "is_directed": true,
+    "matrix_shape": [
+      720,
+      120
+    ],
+    "nnz": 5980,
+    "source": "spartan2 spartan/model/eigenspokes (BGT-M), U[:,k] fix"
+  },
+  "blocks": [
+    {
+      "score": 1,
+      "n_rows": 409,
+      "n_cols": 69,
+      "n_new_nodes": 478
+    },
+    {
+      "score": 2,
+      "n_rows": 20,
+      "n_cols": 20,
+      "n_new_nodes": 20
+    },
+    {
+      "score": 3,
+      "n_rows": 115,
+      "n_cols": 18,
+      "n_new_nodes": 50
+    }
+  ],
+  "n_predicted_nodes": 548,
+  "python": "3.11.9"
+}

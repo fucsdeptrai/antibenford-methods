@@ -1,0 +1,119 @@
+Finding maximum subgraph density (naive version using BBST)...
+initialized parameters for iteration 1
+Time for reading input and initialization: 1059 ms
+Sum of weights: 439118147, number of nodes:2199347  3281213
+Max density AT iteration 1: 1934.36
+Max density until iteration 1: 1934.36, size:91
+Avg time per iteration: 24701 ms
+Total time: 25760 ms
+Max density AT iteration 2: 1905.5
+Max density until iteration 2: 1934.36, size:91
+Avg time per iteration: 29463 ms
+Total time: 59985 ms
+Max density AT iteration 3: 1907.79
+Max density until iteration 3: 1934.36, size:91
+Avg time per iteration: 35765 ms
+Total time: 108356 ms
+Max density AT iteration 4: 1921.88
+Max density until iteration 4: 1934.36, size:91
+Avg time per iteration: 38731 ms
+Total time: 155985 ms
+Max density AT iteration 5: 1926.06
+Max density until iteration 5: 1934.36, size:91
+Avg time per iteration: 36123 ms
+Total time: 181677 ms
+initialized parameters for iteration 2
+Time for reading input and initialization: 982 ms
+Sum of weights: 437704301, number of nodes:2199347  3281213
+Max density AT iteration 1: 1525.34
+Max density until iteration 1: 1525.34, size:333
+Avg time per iteration: 16172 ms
+Total time: 17154 ms
+Max density AT iteration 2: 1521.21
+Max density until iteration 2: 1525.34, size:333
+Avg time per iteration: 15818 ms
+Total time: 32619 ms
+Max density AT iteration 3: 1512.23
+Max density until iteration 3: 1525.34, size:333
+Avg time per iteration: 15781 ms
+Total time: 48325 ms
+Max density AT iteration 4: 1508.34
+Max density until iteration 4: 1525.34, size:333
+Avg time per iteration: 16793 ms
+Total time: 68154 ms
+Max density AT iteration 5: 1515.63
+Max density until iteration 5: 1525.34, size:333
+Avg time per iteration: 20159 ms
+Total time: 101777 ms
+initialized parameters for iteration 3
+Time for reading input and initialization: 2593 ms
+Sum of weights: 337801075, number of nodes:2199347  3281213
+Max density AT iteration 1: 1091.14
+Max density until iteration 1: 1091.14, size:99
+Avg time per iteration: 35304 ms
+Total time: 37897 ms
+Max density AT iteration 2: 1165.76
+Max density until iteration 2: 1165.76, size:46
+Avg time per iteration: 29368 ms
+Total time: 61330 ms
+Max density AT iteration 3: 1131.6
+Max density until iteration 3: 1165.76, size:46
+Avg time per iteration: 37412 ms
+Total time: 114829 ms
+Max density AT iteration 4: 1162.4
+Max density until iteration 4: 1165.76, size:46
+Avg time per iteration: 49814 ms
+Total time: 201850 ms
+Max density AT iteration 5: 1180.42
+Max density until iteration 5: 1180.42, size:45
+Avg time per iteration: 52588 ms
+Total time: 265534 ms
+initialized parameters for iteration 4
+Time for reading input and initialization: 3266 ms
+Sum of weights: 337632007, number of nodes:2199347  3281213
+Max density AT iteration 1: 1017.54
+Max density until iteration 1: 1017.54, size:87
+Avg time per iteration: 100140 ms
+Total time: 103406 ms
+Max density AT iteration 2: 1073.9
+Max density until iteration 2: 1073.9, size:40
+Avg time per iteration: 86385 ms
+Total time: 176036 ms
+Max density AT iteration 3: 1061.82
+Max density until iteration 3: 1073.9, size:40
+Avg time per iteration: 91946 ms
+Total time: 279106 ms
+Max density AT iteration 4: 1067.33
+Max density until iteration 4: 1073.9, size:40
+Avg time per iteration: 86933 ms
+Total time: 350999 ms
+Max density AT iteration 5: 1082.02
+Max density until iteration 5: 1082.02, size:42
+Avg time per iteration: 76095 ms
+Total time: 383742 ms
+initialized parameters for iteration 5
+Time for reading input and initialization: 1271 ms
+Sum of weights: 337169830, number of nodes:2199347  3281213
+Max density AT iteration 1: 956.692
+Max density until iteration 1: 956.692, size:26
+Avg time per iteration: 44326 ms
+Total time: 45597 ms
+time: command terminated abnormally
+      985.21 real       398.54 user        73.66 sys
+           508968960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             5125848  page reclaims
+                   5  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               38543  voluntary context switches
+             4759419  involuntary context switches
+       2698296301328  instructions retired
+       1403159326082  cycles elapsed
+           510526184  peak memory footprint

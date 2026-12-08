@@ -1,0 +1,40 @@
+{
+  "method": "eigenspokes",
+  "dataset": "eth_jan2019",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/upstream_1057e46/datasets/eth_jan2019.csv",
+  "n_transactions": 6128061,
+  "runtime_sec": 15.359777207951993,
+  "runtime_sec_wall": 15.359777207951993,
+  "params": {
+    "blocks": 3,
+    "is_directed": true,
+    "matrix_shape": [
+      989222,
+      1924044
+    ],
+    "nnz": 3331594,
+    "source": "spartan2 spartan/model/eigenspokes (BGT-M), U[:,k] fix"
+  },
+  "blocks": [
+    {
+      "score": 1,
+      "n_rows": 1,
+      "n_cols": 80,
+      "n_new_nodes": 81
+    },
+    {
+      "score": 2,
+      "n_rows": 229,
+      "n_cols": 9,
+      "n_new_nodes": 234
+    },
+    {
+      "score": 3,
+      "n_rows": 18,
+      "n_cols": 272,
+      "n_new_nodes": 66
+    }
+  ],
+  "n_predicted_nodes": 381,
+  "python": "3.11.9"
+}

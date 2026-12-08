@@ -1,0 +1,46 @@
+{
+  "method": "flowscope",
+  "dataset": "fixed_price_test",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/fixed_price_test.csv",
+  "n_transactions": 5850,
+  "runtime_sec": 0.08541075000539422,
+  "runtime_sec_wall": 0.08541075000539422,
+  "params": {
+    "blocks": 3,
+    "level": 0,
+    "alpha": 4,
+    "maxsize": -1,
+    "layers": "same N x N amount-weighted matrix for A->M and M->C",
+    "matrix_shape": [
+      801,
+      801
+    ],
+    "nnz": 5850,
+    "source": "spartan2 spartan/model/flowscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 0.0,
+      "n_sources": 801,
+      "n_middle": 0,
+      "n_destinations": 801,
+      "n_new_nodes": 801
+    },
+    {
+      "score": 0.0,
+      "n_sources": 0,
+      "n_middle": 801,
+      "n_destinations": 801,
+      "n_new_nodes": 0
+    },
+    {
+      "score": 0.0,
+      "n_sources": 0,
+      "n_middle": 801,
+      "n_destinations": 801,
+      "n_new_nodes": 0
+    }
+  ],
+  "n_predicted_nodes": 801,
+  "python": "3.11.9"
+}

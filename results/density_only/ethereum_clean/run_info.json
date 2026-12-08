@@ -1,0 +1,111 @@
+{
+  "method": "density_only",
+  "dataset": "ethereum_clean",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/data/ethereum_clean.csv",
+  "n_transactions": 1697301,
+  "runtime_sec": 354.0048168329522,
+  "runtime_sec_wall": 354.5686140828766,
+  "params": {
+    "blocks": 3,
+    "min_density_ratio": 0.0,
+    "n_blocks_found": 3,
+    "n_nodes": 76873,
+    "n_edges": 1697301,
+    "edge_weight": "1 (several_peel_weighted with every node score = 1, weight_by='average')",
+    "whole_graph": {
+      "size": 76873,
+      "edges": 1697301,
+      "density": 22.079286615586746,
+      "density_ratio": 1.0,
+      "avg_degree": 44.15857323117349,
+      "chi2": 51001.98801249785,
+      "psi": 0.663457755161082,
+      "pvalue": 0.0,
+      "digit_hist": [
+        597100,
+        300820,
+        169843,
+        167026,
+        168427,
+        82524,
+        80339,
+        63424,
+        67798
+      ]
+    },
+    "source": "antibenford-subgraphs @ 1057e46: several_peel_weighted, init_heap_dict_weighted, peel_by_edge, FibonacciHeap"
+  },
+  "blocks": [
+    {
+      "score": 17603.333333333332,
+      "size": 3,
+      "edges": 52810,
+      "density": 17603.333333333332,
+      "density_ratio": 797.2781747806272,
+      "avg_degree": 35206.666666666664,
+      "chi2": 4135.938860825384,
+      "psi": 1378.6462869417946,
+      "pvalue": 0.0,
+      "digit_hist": [
+        14100,
+        14573,
+        5587,
+        5398,
+        3888,
+        3186,
+        2775,
+        1986,
+        1317
+      ],
+      "n_new_nodes": 3
+    },
+    {
+      "score": 7354.5,
+      "size": 2,
+      "edges": 14709,
+      "density": 7354.5,
+      "density_ratio": 333.0950011223702,
+      "avg_degree": 14709.0,
+      "chi2": 18004.862607520365,
+      "psi": 9002.431303760182,
+      "pvalue": 0.0,
+      "digit_hist": [
+        11854,
+        954,
+        833,
+        417,
+        335,
+        121,
+        69,
+        72,
+        54
+      ],
+      "n_new_nodes": 2
+    },
+    {
+      "score": 5668.166666666667,
+      "size": 6,
+      "edges": 34009,
+      "density": 5668.166666666667,
+      "density_ratio": 256.7187412054001,
+      "avg_degree": 11336.333333333334,
+      "chi2": 42305.89272217449,
+      "psi": 7050.982120362415,
+      "pvalue": 0.0,
+      "digit_hist": [
+        4617,
+        5915,
+        1798,
+        14058,
+        3442,
+        797,
+        604,
+        2082,
+        696
+      ],
+      "n_new_nodes": 6
+    }
+  ],
+  "n_predicted_nodes": 11,
+  "python": "3.11.9"
+}

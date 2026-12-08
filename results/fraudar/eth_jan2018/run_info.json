@@ -1,0 +1,40 @@
+{
+  "method": "fraudar",
+  "dataset": "eth_jan2018",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/upstream_1057e46/datasets/eth_jan2018.csv",
+  "n_transactions": 4279799,
+  "runtime_sec": 135.61727724969387,
+  "runtime_sec_wall": 135.61727724969387,
+  "params": {
+    "weighting": "log",
+    "blocks": 3,
+    "matrix_shape": [
+      679553,
+      1637946
+    ],
+    "nnz": 2749707,
+    "source": "FRAUDAR v1.1, Bryan Hooi (camo.zip)"
+  },
+  "blocks": [
+    {
+      "score": 5.653589476612374,
+      "n_rows": 32,
+      "n_cols": 187,
+      "n_new_nodes": 219
+    },
+    {
+      "score": 4.409498211255708,
+      "n_rows": 148,
+      "n_cols": 759,
+      "n_new_nodes": 876
+    },
+    {
+      "score": 3.791047673294328,
+      "n_rows": 73,
+      "n_cols": 519,
+      "n_new_nodes": 568
+    }
+  ],
+  "n_predicted_nodes": 1663,
+  "python": "3.11.9"
+}

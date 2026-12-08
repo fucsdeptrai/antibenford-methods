@@ -1,0 +1,52 @@
+{
+  "ground_truth_node_count": 801,
+  "ground_truth_positive_count": 0,
+  "ground_truth_negative_count": 801,
+  "predicted_unique_node_count": 1,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 0,
+  "fp": 1,
+  "fn": 0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "false_positive_rate": 0.0012484394506866417,
+  "false_positive_nodes": 1,
+  "alert_count": 1,
+  "has_positive_ground_truth": false,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {},
+  "runtime_sec": 0.12381841707974672,
+  "subgraphs": [
+    {
+      "rank": 1,
+      "top_nodes": [
+        "pho_shop_50k"
+      ],
+      "size": 1,
+      "edges": 0,
+      "density": 0.0,
+      "avg_degree": 0.0,
+      "density_ratio": 0.0,
+      "pairs": 0,
+      "pair_density": 0.0,
+      "pair_avg_degree": 0.0,
+      "chi2": 0.0,
+      "psi": 0.0,
+      "pvalue": 1.0,
+      "mad": 0.0,
+      "digit_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

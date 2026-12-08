@@ -1,0 +1,46 @@
+{
+  "method": "flowscope",
+  "dataset": "eth_jan2019",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/upstream_1057e46/datasets/eth_jan2019.csv",
+  "n_transactions": 6128061,
+  "runtime_sec": 288.6179840420373,
+  "runtime_sec_wall": 288.6179840420373,
+  "params": {
+    "blocks": 3,
+    "level": 0,
+    "alpha": 4,
+    "maxsize": -1,
+    "layers": "same N x N amount-weighted matrix for A->M and M->C",
+    "matrix_shape": [
+      2199347,
+      2199347
+    ],
+    "nnz": 3331594,
+    "source": "spartan2 spartan/model/flowscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 1.0681820232141582e+61,
+      "n_sources": 1,
+      "n_middle": 2,
+      "n_destinations": 1,
+      "n_new_nodes": 3
+    },
+    {
+      "score": 1.2177972954172115e+60,
+      "n_sources": 1,
+      "n_middle": 3,
+      "n_destinations": 1,
+      "n_new_nodes": 5
+    },
+    {
+      "score": 6.544770261210623e+58,
+      "n_sources": 9,
+      "n_middle": 3,
+      "n_destinations": 11,
+      "n_new_nodes": 21
+    }
+  ],
+  "n_predicted_nodes": 29,
+  "python": "3.11.9"
+}

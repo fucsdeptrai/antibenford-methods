@@ -1,0 +1,18 @@
+{
+  "transactions": 6128061,
+  "wallets": 2199347,
+  "digit_counts": [
+    2247306,
+    857265,
+    592121,
+    452653,
+    651435,
+    427489,
+    393655,
+    227504,
+    278633
+  ],
+  "source_sha256": "38ae969be26cad03ebcccb2fecd70eed0e969d2937f9ebd6c74a25a1ca163f5b",
+  "source_bytes": 1215792695,
+  "source_name": "eth_token_jan2019.csv"
+}

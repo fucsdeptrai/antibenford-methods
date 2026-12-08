@@ -1,0 +1,46 @@
+{
+  "method": "holoscope",
+  "dataset": "synthetic_size80",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/synthetic_size80.csv",
+  "n_transactions": 25815,
+  "runtime_sec": 0.2526814588345587,
+  "runtime_sec_wall": 0.4812105828896165,
+  "params": {
+    "alg": "fastgreedy",
+    "eps": 1.6,
+    "numSing": 10,
+    "qfun": "exp",
+    "b": 32,
+    "level": 0,
+    "cols": "level",
+    "blocks": 3,
+    "blocks_found": 2,
+    "note": "block 3 failed (ARPACK error -9: Starting vector is zero.); graph exhausted, kept 2 block(s)",
+    "matrix_shape": [
+      360,
+      360
+    ],
+    "nnz": 25815,
+    "source": "spartan2 spartan/model/holoscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 10.391084851175956,
+      "n_rows": 170,
+      "n_cols": 4,
+      "n_level_cols": 4,
+      "n_nnz_cols": 360,
+      "n_new_nodes": 174
+    },
+    {
+      "score": 9.241840327266797,
+      "n_rows": 190,
+      "n_cols": 4,
+      "n_level_cols": 4,
+      "n_nnz_cols": 360,
+      "n_new_nodes": 194
+    }
+  ],
+  "n_predicted_nodes": 368,
+  "python": "3.11.9"
+}

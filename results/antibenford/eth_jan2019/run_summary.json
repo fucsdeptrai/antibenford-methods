@@ -1,0 +1,126 @@
+{
+  "dataset": "eth_jan2019",
+  "psi_ratio": 2.0,
+  "max_clusters": 5,
+  "runtime_sec": 627.3465229170397,
+  "node_count": 2199347,
+  "transaction_count": 6128061,
+  "self_loops_skipped": 0,
+  "chi_square": 291722.42058599315,
+  "psi": 0.13264047036961113,
+  "digit_counts": [
+    2247306,
+    857265,
+    592121,
+    452653,
+    651435,
+    427489,
+    393655,
+    227504,
+    278633
+  ],
+  "accepted_cluster_count": 5,
+  "alert_count": 93,
+  "candidates": [
+    {
+      "node_count": 6,
+      "transaction_count": 192776,
+      "weighted_density": 281335.095043166,
+      "chi_square": 379233.5118324472,
+      "psi": 63205.58530540787,
+      "residual_psi": 0.13264047036961113,
+      "digit_counts": [
+        81566,
+        7,
+        3,
+        3,
+        48877,
+        62312,
+        4,
+        3,
+        1
+      ],
+      "accepted": true
+    },
+    {
+      "node_count": 7,
+      "transaction_count": 8,
+      "weighted_density": 88787.282941811,
+      "chi_square": 33.06652214689518,
+      "psi": 4.723788878127883,
+      "residual_psi": 0.09483670862622755,
+      "digit_counts": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        4,
+        0,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "node_count": 21,
+      "transaction_count": 14731,
+      "weighted_density": 48828.13328995758,
+      "chi_square": 135161.15774994576,
+      "psi": 6436.245607140275,
+      "residual_psi": 0.10848061809602783,
+      "digit_counts": [
+        21,
+        1,
+        78,
+        14628,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "node_count": 8,
+      "transaction_count": 53,
+      "weighted_density": 31895.39959206986,
+      "chi_square": 20.357106499155815,
+      "psi": 2.544638312394477,
+      "residual_psi": 0.11367758261853664,
+      "digit_counts": [
+        10,
+        10,
+        0,
+        7,
+        6,
+        9,
+        3,
+        4,
+        4
+      ],
+      "accepted": true
+    },
+    {
+      "node_count": 51,
+      "transaction_count": 13747,
+      "weighted_density": 22541.9205386548,
+      "chi_square": 17790.31078862036,
+      "psi": 348.8296233062816,
+      "residual_psi": 0.10654186965023542,
+      "digit_counts": [
+        6134,
+        633,
+        368,
+        270,
+        4459,
+        69,
+        1757,
+        34,
+        23
+      ],
+      "accepted": true
+    }
+  ]
+}

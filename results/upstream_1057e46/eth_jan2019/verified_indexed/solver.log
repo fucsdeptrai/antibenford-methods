@@ -1,0 +1,23 @@
+{"nodes":2199347,"input_edge_rows":3281213,"self_loops_skipped":0,"total_weight":439118147,"initialization_sec":2.698830,"peeling_sec":17.943953,"weighted_density":1934.36263736,"cluster_nodes":91}
+{"nodes":2199347,"input_edge_rows":3281213,"self_loops_skipped":0,"total_weight":437704301,"initialization_sec":0.000000,"peeling_sec":13.621636,"weighted_density":1525.34234234,"cluster_nodes":333}
+{"nodes":2199347,"input_edge_rows":3281213,"self_loops_skipped":0,"total_weight":337801075,"initialization_sec":0.000000,"peeling_sec":23.115422,"weighted_density":1180.42222222,"cluster_nodes":45}
+{"nodes":2199347,"input_edge_rows":3281213,"self_loops_skipped":0,"total_weight":337632007,"initialization_sec":0.000000,"peeling_sec":12.477124,"weighted_density":1082.02380952,"cluster_nodes":42}
+{"nodes":2199347,"input_edge_rows":3281213,"self_loops_skipped":0,"total_weight":337169830,"initialization_sec":0.000000,"peeling_sec":9.944213,"weighted_density":956.692307692,"cluster_nodes":26}
+       79.82 real        30.18 user         3.30 sys
+           174981120  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              105829  page reclaims
+                   6  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 144  voluntary context switches
+              388006  involuntary context switches
+         52895608175  instructions retired
+         96786855128  cycles elapsed
+           181404152  peak memory footprint

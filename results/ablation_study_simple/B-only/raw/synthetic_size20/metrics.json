@@ -1,0 +1,129 @@
+{
+  "ground_truth_node_count": 540,
+  "ground_truth_positive_count": 60,
+  "ground_truth_negative_count": 480,
+  "predicted_unique_node_count": 535,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 60,
+  "fp": 475,
+  "fn": 0,
+  "precision": 0.11214953271028037,
+  "recall": 1.0,
+  "f1": 0.20168067226890757,
+  "false_positive_rate": 0.9895833333333334,
+  "false_positive_nodes": 475,
+  "alert_count": 535,
+  "has_positive_ground_truth": true,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0
+  },
+  "runtime_sec": 0.06909599993377924,
+  "subgraphs": [
+    {
+      "rank": 1,
+      "top_nodes": [
+        "o_c8_000",
+        "u_c8_006",
+        "o_c8_004",
+        "o_c7_002",
+        "o_c8_008",
+        "u_c8_008",
+        "u_c7_000",
+        "o_c8_002",
+        "o_c7_007",
+        "o_c8_001"
+      ],
+      "size": 527,
+      "edges": 15402,
+      "density": 29.225806451612904,
+      "avg_degree": 58.45161290322581,
+      "density_ratio": 0.9741935483870968,
+      "pairs": 15402,
+      "pair_density": 29.225806451612904,
+      "pair_avg_degree": 58.45161290322581,
+      "chi2": 8.18691854834636,
+      "psi": 0.015534949807108844,
+      "pvalue": 0.4154277751031572,
+      "mad": 0.002019327355408655,
+      "digit_hist": [
+        4666,
+        2796,
+        1935,
+        1432,
+        1209,
+        1047,
+        875,
+        748,
+        694
+      ]
+    },
+    {
+      "rank": 2,
+      "top_nodes": [
+        "o_c5_034",
+        "o_c3_006",
+        "o_c0_030",
+        "u_c4_011",
+        "u_c5_039",
+        "o_c3_023"
+      ],
+      "size": 6,
+      "edges": 5,
+      "density": 0.8333333333333334,
+      "avg_degree": 1.6666666666666667,
+      "density_ratio": 0.02777777777777778,
+      "pairs": 5,
+      "pair_density": 0.8333333333333334,
+      "pair_avg_degree": 1.6666666666666667,
+      "chi2": 16.23147456123899,
+      "psi": 2.7052457602064983,
+      "pvalue": 0.03918431648149996,
+      "mad": 0.13379110918399165,
+      "digit_hist": [
+        2,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "rank": 3,
+      "top_nodes": [
+        "o_c2_037",
+        "o_c5_013"
+      ],
+      "size": 2,
+      "edges": 0,
+      "density": 0.0,
+      "avg_degree": 0.0,
+      "density_ratio": 0.0,
+      "pairs": 0,
+      "pair_density": 0.0,
+      "pair_avg_degree": 0.0,
+      "chi2": 0.0,
+      "psi": 0.0,
+      "pvalue": 1.0,
+      "mad": 0.0,
+      "digit_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

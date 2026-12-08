@@ -1,0 +1,17 @@
+{
+  "dataset": "eth2019_3month.edgelist",
+  "nodes": 2877055,
+  "undirected_edges_raw": 8504999,
+  "self_loops_skipped": 2,
+  "undirected_edges": 8504997,
+  "iterations": 1,
+  "clusters_requested": 1,
+  "total_weight": 878702291,
+  "initialization_sec": 10.268,
+  "peeling_sec": 47.844,
+  "solver_elapsed_sec": 59.77,
+  "peak_rss_bytes": 1029832704,
+  "cluster_nodes": 140,
+  "cluster_file": "cluster_without_loops.txt0",
+  "solver_log": "solver_without_loops.log"
+}

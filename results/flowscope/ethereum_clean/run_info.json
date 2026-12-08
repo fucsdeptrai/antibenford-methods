@@ -1,0 +1,46 @@
+{
+  "method": "flowscope",
+  "dataset": "ethereum_clean",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/data/ethereum_clean.csv",
+  "n_transactions": 1697301,
+  "runtime_sec": 23.23379870923236,
+  "runtime_sec_wall": 23.23379870923236,
+  "params": {
+    "blocks": 3,
+    "level": 0,
+    "alpha": 4,
+    "maxsize": -1,
+    "layers": "same N x N amount-weighted matrix for A->M and M->C",
+    "matrix_shape": [
+      76873,
+      76873
+    ],
+    "nnz": 574820,
+    "source": "spartan2 spartan/model/flowscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 8.973886915892015e+60,
+      "n_sources": 3,
+      "n_middle": 2,
+      "n_destinations": 3,
+      "n_new_nodes": 3
+    },
+    {
+      "score": 1.7199010107977115e+59,
+      "n_sources": 4,
+      "n_middle": 1,
+      "n_destinations": 14,
+      "n_new_nodes": 18
+    },
+    {
+      "score": 7.168081714690203e+58,
+      "n_sources": 8,
+      "n_middle": 4,
+      "n_destinations": 9,
+      "n_new_nodes": 17
+    }
+  ],
+  "n_predicted_nodes": 38,
+  "python": "3.11.9"
+}
