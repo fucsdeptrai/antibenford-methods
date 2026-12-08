@@ -1,0 +1,59 @@
+{
+  "ground_truth_node_count": 540,
+  "ground_truth_positive_count": 60,
+  "ground_truth_negative_count": 480,
+  "predicted_unique_node_count": 4,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 4,
+  "fp": 0,
+  "fn": 56,
+  "precision": 1.0,
+  "recall": 0.06666666666666667,
+  "f1": 0.125,
+  "false_positive_rate": 0.0,
+  "false_positive_nodes": 0,
+  "alert_count": 4,
+  "has_positive_ground_truth": true,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {
+    "6": 0.0,
+    "7": 0.05,
+    "8": 0.15
+  },
+  "runtime_sec": 0.06976541643962264,
+  "subgraphs": [
+    {
+      "rank": 1,
+      "top_nodes": [
+        "o_c8_000",
+        "u_c8_006",
+        "o_c8_004",
+        "o_c7_002"
+      ],
+      "size": 4,
+      "edges": 2,
+      "density": 0.5,
+      "avg_degree": 1.0,
+      "density_ratio": 0.016666666666666666,
+      "pairs": 2,
+      "pair_density": 0.5,
+      "pair_avg_degree": 1.0,
+      "chi2": 14.007845559302192,
+      "psi": 3.501961389825548,
+      "pvalue": 0.08156115372817438,
+      "mad": 0.1944580585314889,
+      "digit_hist": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

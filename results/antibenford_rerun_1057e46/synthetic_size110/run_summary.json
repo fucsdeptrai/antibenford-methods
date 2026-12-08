@@ -1,0 +1,86 @@
+{
+  "dataset": "synthetic_size110",
+  "psi_ratio": 2.0,
+  "max_clusters": 3,
+  "runtime_sec": 0.08832120895385742,
+  "node_count": 810,
+  "transaction_count": 33400,
+  "self_loops_skipped": 0,
+  "chi_square": 2011.370137786121,
+  "psi": 2.483173009612495,
+  "digit_counts": [
+    10349,
+    7105,
+    6072,
+    2427,
+    2006,
+    1682,
+    1362,
+    1298,
+    1099
+  ],
+  "accepted_cluster_count": 3,
+  "alert_count": 330,
+  "candidates": [
+    {
+      "node_count": 110,
+      "transaction_count": 3025,
+      "weighted_density": 6503.500485864345,
+      "chi_square": 21186.866408444563,
+      "psi": 192.6078764404051,
+      "residual_psi": 2.483173009612495,
+      "digit_counts": [
+        0,
+        0,
+        3025,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "node_count": 110,
+      "transaction_count": 3025,
+      "weighted_density": 4600.179413273183,
+      "chi_square": 14153.592601484408,
+      "psi": 128.66902364985825,
+      "residual_psi": 2.1745312404087827,
+      "digit_counts": [
+        0,
+        3025,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "node_count": 110,
+      "transaction_count": 3025,
+      "weighted_density": 2484.38661697937,
+      "chi_square": 7023.832487034271,
+      "psi": 63.853022609402466,
+      "residual_psi": 1.7686929276307997,
+      "digit_counts": [
+        3025,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": true
+    }
+  ]
+}

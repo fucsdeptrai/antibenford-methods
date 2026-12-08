@@ -1,0 +1,103 @@
+{
+  "ground_truth_node_count": 540,
+  "ground_truth_positive_count": 60,
+  "ground_truth_negative_count": 480,
+  "predicted_unique_node_count": 540,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 60,
+  "fp": 480,
+  "fn": 0,
+  "precision": 0.1111111111111111,
+  "recall": 1.0,
+  "f1": 0.19999999999999998,
+  "false_positive_rate": 1.0,
+  "false_positive_nodes": 480,
+  "alert_count": 540,
+  "has_positive_ground_truth": true,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0
+  },
+  "runtime_sec": 0.0425913748331368,
+  "subgraphs": [
+    {
+      "rank": 1,
+      "top_nodes": [
+        "u_c0_000",
+        "o_c0_000",
+        "o_c0_001",
+        "o_c0_002",
+        "o_c0_003",
+        "o_c0_004",
+        "o_c0_005",
+        "o_c0_006",
+        "o_c0_007",
+        "o_c0_008"
+      ],
+      "size": 489,
+      "edges": 14707,
+      "density": 30.075664621676893,
+      "avg_degree": 60.151329243353786,
+      "density_ratio": 1.0025221540558964,
+      "pairs": 14707,
+      "pair_density": 30.075664621676893,
+      "pair_avg_degree": 60.151329243353786,
+      "chi2": 3.8664898841700586,
+      "psi": 0.007906932278466377,
+      "pvalue": 0.868963750772927,
+      "mad": 0.0013967023724854649,
+      "digit_hist": [
+        4464,
+        2603,
+        1799,
+        1389,
+        1162,
+        1024,
+        848,
+        742,
+        676
+      ]
+    },
+    {
+      "rank": 2,
+      "top_nodes": [
+        "u_c6_000",
+        "o_c6_000",
+        "o_c6_001",
+        "o_c6_003",
+        "o_c6_004",
+        "o_c6_005",
+        "o_c6_006",
+        "o_c6_007",
+        "o_c6_008",
+        "o_c6_009"
+      ],
+      "size": 51,
+      "edges": 259,
+      "density": 5.078431372549019,
+      "avg_degree": 10.156862745098039,
+      "density_ratio": 0.16928104575163397,
+      "pairs": 259,
+      "pair_density": 5.078431372549019,
+      "pair_avg_degree": 10.156862745098039,
+      "chi2": 165.7928746330906,
+      "psi": 3.250840679080208,
+      "pvalue": 9.812971691340086e-32,
+      "mad": 0.07127109587821343,
+      "digit_hist": [
+        81,
+        75,
+        83,
+        7,
+        3,
+        4,
+        2,
+        1,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "ground_truth_node_count": 630,
+  "ground_truth_positive_count": 150,
+  "ground_truth_negative_count": 480,
+  "predicted_unique_node_count": 127,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 127,
+  "fp": 0,
+  "fn": 23,
+  "precision": 1.0,
+  "recall": 0.8466666666666667,
+  "f1": 0.9169675090252708,
+  "false_positive_rate": 0.0,
+  "false_positive_nodes": 0,
+  "alert_count": 127,
+  "has_positive_ground_truth": true,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {
+    "6": 0.54,
+    "7": 1.0,
+    "8": 1.0
+  },
+  "runtime_sec": 0.08112504193559289,
+  "subgraphs": [
+    {
+      "rank": 1,
+      "top_nodes": [
+        "o_c8_003",
+        "u_c8_003",
+        "u_c8_004",
+        "o_c8_022",
+        "o_c8_011",
+        "u_c8_005",
+        "u_c8_001",
+        "o_c8_002",
+        "u_c8_007",
+        "u_c8_000"
+      ],
+      "size": 127,
+      "edges": 1672,
+      "density": 13.165354330708661,
+      "avg_degree": 26.330708661417322,
+      "density_ratio": 0.4076361738018605,
+      "pairs": 1672,
+      "pair_density": 13.165354330708661,
+      "pair_avg_degree": 26.330708661417322,
+      "chi2": 2010.8223684513598,
+      "psi": 15.833246995679998,
+      "pvalue": 0.0,
+      "mad": 0.10761268570571816,
+      "digit_hist": [
+        278,
+        661,
+        652,
+        19,
+        19,
+        12,
+        7,
+        13,
+        11
+      ]
+    }
+  ]
+}

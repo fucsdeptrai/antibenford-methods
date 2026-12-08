@@ -1,0 +1,32 @@
+{
+  "eth2019_week.edgelist": {
+    "bytes": 16515326,
+    "sha256": "34072459972f09f279da5463dab05ecd1c3a0a057e5c86e1039ec7d3c66a655a",
+    "source": "https://drive.google.com/file/d/1gJIWEVJ3rpoq52PAOL8Jz-8xrP13mP_a/view"
+  },
+  "eth2019_1month.edgelist": {
+    "bytes": 52946866,
+    "sha256": "410f484509b3e5e9f88862210a126f09ea632659833f0711fa7687e88a198c99",
+    "source": "https://drive.google.com/file/d/19WPLuxjVzKU_pDYlktv0Bfr2T1bvH1Jh/view"
+  },
+  "eth2019_3month.edgelist": {
+    "bytes": 139050513,
+    "sha256": "39f4bd696678513e8845758a06268e36c0554a95ae30bb6ef4025afedbe323d4",
+    "source": "https://drive.google.com/file/d/1eI0x6O-JcW6ARRDQogytPSRsaoo6fUNW/view"
+  },
+  "eth2019_6month.edgelist": {
+    "bytes": 355866426,
+    "sha256": "3a377114c6ed6c509d85dba89dd2cd83a4782e0cf7e30a5067a0828bf5ce8f51",
+    "source": "https://drive.google.com/file/d/1YearvC2FCplS89PGOVdZuJ-Z7ZA7uV8O/view"
+  },
+  "eth2019_1year.edgelist": {
+    "bytes": 638900390,
+    "sha256": "a1eeefe20c833930f776d241f054d1408fb054ad8b08662d2350708d52108bd8",
+    "source": "https://drive.google.com/file/d/1wm7mLS_UlKvvyL7pIc-uNTjM1PcFjVay/view"
+  },
+  "eth_token_jan2019.csv": {
+    "bytes": 1215792695,
+    "sha256": "38ae969be26cad03ebcccb2fecd70eed0e969d2937f9ebd6c74a25a1ca163f5b",
+    "source": "https://drive.google.com/file/d/1IZleB4Z6OJeglxxIIAVlcNJ2Ey1hdSBO/view"
+  }
+}

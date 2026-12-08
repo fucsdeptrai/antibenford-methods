@@ -1,0 +1,19 @@
+[eigenspokes] eth_jan2019: 381 nodes in 3 block(s) [81, 238, 290] runtime=15.360s -> /Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/eigenspokes/eth_jan2019
+       23.46 real        21.77 user         1.02 sys
+          1091305472  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              185050  page reclaims
+                  55  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 501  voluntary context switches
+               18251  involuntary context switches
+        196770968379  instructions retired
+         69795553778  cycles elapsed
+           929154584  peak memory footprint

@@ -1,0 +1,23 @@
+{
+  "input": "eth_jan2019.csv",
+  "transactions": 6128061,
+  "wallets": 2199347,
+  "undirected_edges": 3281213,
+  "digit_counts": [
+    2247306,
+    857265,
+    592121,
+    452653,
+    651435,
+    427489,
+    393655,
+    227504,
+    278633
+  ],
+  "global_chi2": 291722.42058599315,
+  "global_psi": 0.13264047036961113,
+  "matches_author_pairs": true,
+  "matches_author_weights": false,
+  "different_weight_edges": 3230268,
+  "max_integer_weight_difference": 47
+}

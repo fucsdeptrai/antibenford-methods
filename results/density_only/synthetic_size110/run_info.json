@@ -1,0 +1,65 @@
+{
+  "method": "density_only",
+  "dataset": "synthetic_size110",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/synthetic_size110.csv",
+  "n_transactions": 33400,
+  "runtime_sec": 0.1724244998767972,
+  "runtime_sec_wall": 0.177475624717772,
+  "params": {
+    "blocks": 3,
+    "min_density_ratio": 0.0,
+    "n_blocks_found": 1,
+    "n_nodes": 810,
+    "n_edges": 33400,
+    "edge_weight": "1 (several_peel_weighted with every node score = 1, weight_by='average')",
+    "whole_graph": {
+      "size": 810,
+      "edges": 33400,
+      "density": 41.23456790123457,
+      "density_ratio": 1.0,
+      "avg_degree": 82.46913580246914,
+      "chi2": 2011.370137786121,
+      "psi": 2.483173009612495,
+      "pvalue": 0.0,
+      "digit_hist": [
+        10349,
+        7105,
+        6072,
+        2427,
+        2006,
+        1682,
+        1362,
+        1298,
+        1099
+      ]
+    },
+    "source": "antibenford-subgraphs @ 1057e46: several_peel_weighted, init_heap_dict_weighted, peel_by_edge, FibonacciHeap"
+  },
+  "blocks": [
+    {
+      "score": 41.23456790123457,
+      "size": 810,
+      "edges": 33400,
+      "density": 41.23456790123457,
+      "density_ratio": 1.0,
+      "avg_degree": 82.46913580246914,
+      "chi2": 2011.370137786121,
+      "psi": 2.483173009612495,
+      "pvalue": 0.0,
+      "digit_hist": [
+        10349,
+        7105,
+        6072,
+        2427,
+        2006,
+        1682,
+        1362,
+        1298,
+        1099
+      ],
+      "n_new_nodes": 810
+    }
+  ],
+  "n_predicted_nodes": 810,
+  "python": "3.11.9"
+}

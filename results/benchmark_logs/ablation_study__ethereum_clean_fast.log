@@ -1,0 +1,16 @@
+[ethereum_clean] nodes=76873 edges=1697301 pairs=550101 peel on transactions
+    AB pass 1: |S|=2 (10.1s), 1673485 edges left
+    AB pass 2: |S|=2 (12.3s), 1596897 edges left
+    AB pass 3: |S|=2 (14.1s), 1518943 edges left
+    D-only pass 1: |S|=3 (12.5s), 1613562 edges left
+    D-only pass 2: |S|=2 (13.6s), 1536974 edges left
+    D-only pass 3: |S|=6 (15.8s), 1428694 edges left
+  AB      raw         alerts=    6 blocks=3 t=54.9s
+  AB      thresholded alerts=    4 blocks=2 t=54.9s
+  AB-thm2 raw         alerts=    6 blocks=3 t=54.9s
+  AB-thm2 thresholded alerts=    4 blocks=2 t=54.9s
+  B-only  raw         alerts=    6 blocks=3 t=14.4s
+  B-only  thresholded alerts= 4984 blocks=1 t=14.4s
+  D-only  raw         alerts=   11 blocks=3 t=68.7s
+  D-only  thresholded alerts=   11 blocks=3 t=68.7s
+figures -> /tmp/antibenford-audit.48v50B/ablation_ethereum_fast/ablation_study/figures

@@ -1,0 +1,54 @@
+{
+  "method": "holoscope",
+  "dataset": "eth_jan2018",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/upstream_1057e46/datasets/eth_jan2018.csv",
+  "n_transactions": 4279799,
+  "runtime_sec": 372.3049361249432,
+  "runtime_sec_wall": 372.3052752921358,
+  "params": {
+    "alg": "fastgreedy",
+    "eps": 1.6,
+    "numSing": 10,
+    "qfun": "exp",
+    "b": 32,
+    "level": 0,
+    "cols": "level",
+    "blocks": 3,
+    "blocks_found": 3,
+    "note": null,
+    "matrix_shape": [
+      679553,
+      1637946
+    ],
+    "nnz": 2749707,
+    "source": "spartan2 spartan/model/holoscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 4996.401478019547,
+      "n_rows": 1,
+      "n_cols": 0,
+      "n_level_cols": 0,
+      "n_nnz_cols": 1,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 761.0481465589892,
+      "n_rows": 12,
+      "n_cols": 0,
+      "n_level_cols": 0,
+      "n_nnz_cols": 15,
+      "n_new_nodes": 12
+    },
+    {
+      "score": 287.0316057160422,
+      "n_rows": 3,
+      "n_cols": 1,
+      "n_level_cols": 1,
+      "n_nnz_cols": 89,
+      "n_new_nodes": 4
+    }
+  ],
+  "n_predicted_nodes": 17,
+  "python": "3.11.9"
+}

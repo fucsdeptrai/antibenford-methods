@@ -1,0 +1,46 @@
+{
+  "dataset": "synthetic_size20",
+  "psi_ratio": 2.0,
+  "max_clusters": 3,
+  "runtime_sec": 0.01265225000679493,
+  "node_count": 540,
+  "transaction_count": 16200,
+  "self_loops_skipped": 0,
+  "chi_square": 7.715436987991459,
+  "psi": 0.014287846274058257,
+  "digit_counts": [
+    4914,
+    2932,
+    2035,
+    1508,
+    1274,
+    1100,
+    918,
+    791,
+    728
+  ],
+  "accepted_cluster_count": 0,
+  "alert_count": 0,
+  "candidates": [
+    {
+      "node_count": 527,
+      "transaction_count": 15450,
+      "weighted_density": 239.61964817700684,
+      "chi_square": 8.04932437572106,
+      "psi": 0.015273860295485883,
+      "residual_psi": 0.014287846274058257,
+      "digit_counts": [
+        4675,
+        2804,
+        1943,
+        1434,
+        1213,
+        1052,
+        879,
+        753,
+        697
+      ],
+      "accepted": false
+    }
+  ]
+}

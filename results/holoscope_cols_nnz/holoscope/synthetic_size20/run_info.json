@@ -1,0 +1,54 @@
+{
+  "method": "holoscope",
+  "dataset": "synthetic_size20",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/synthetic_size20.csv",
+  "n_transactions": 16200,
+  "runtime_sec": 0.662559375166893,
+  "runtime_sec_wall": 0.6629141671583056,
+  "params": {
+    "alg": "fastgreedy",
+    "eps": 1.6,
+    "numSing": 10,
+    "qfun": "exp",
+    "b": 32,
+    "level": 0,
+    "cols": "nnz",
+    "blocks": 3,
+    "blocks_found": 3,
+    "note": null,
+    "matrix_shape": [
+      270,
+      270
+    ],
+    "nnz": 16200,
+    "source": "spartan2 spartan/model/holoscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 15.00726638620941,
+      "n_rows": 165,
+      "n_cols": 270,
+      "n_level_cols": 3,
+      "n_nnz_cols": 270,
+      "n_new_nodes": 435
+    },
+    {
+      "score": 4.1660878581784635,
+      "n_rows": 78,
+      "n_cols": 270,
+      "n_level_cols": 2,
+      "n_nnz_cols": 270,
+      "n_new_nodes": 78
+    },
+    {
+      "score": 1.4144227748832363,
+      "n_rows": 27,
+      "n_cols": 251,
+      "n_level_cols": 2,
+      "n_nnz_cols": 251,
+      "n_new_nodes": 27
+    }
+  ],
+  "n_predicted_nodes": 540,
+  "python": "3.11.9"
+}

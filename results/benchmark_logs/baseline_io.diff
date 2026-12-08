@@ -1,0 +1,56 @@
+--- _common.py
++++ _common.py
+@@ -19,6 +19,7 @@
+ import io
+ import json
+ import platform
++import sys
+ import time
+ from pathlib import Path
+ 
+@@ -47,12 +48,17 @@
+         if [h.strip() for h in header[:3]] != ["source", "target", "amount"]:
+             raise ValueError(f"{path}: expected header source,target,amount, got {header}")
+         for row in reader:
+-            src.append(row[0])
+-            dst.append(row[1])
++            src.append(sys.intern(row[0]))
++            dst.append(sys.intern(row[1]))
+             amt.append(int(float(row[2])))
+     return src, dst, amt
+ 
+ 
++def index_wallets(values, ids):
++    index_by_wallet = {name: index for index, name in enumerate(ids)}
++    return np.fromiter((index_by_wallet[name] for name in values), dtype=np.int32, count=len(values))
++
++
+ class BipartiteView:
+     """Rows = distinct sources, columns = distinct targets.
+ 
+@@ -61,8 +67,10 @@
+     """
+ 
+     def __init__(self, src: list[str], dst: list[str], binary: bool):
+-        self.row_ids, r = np.unique(np.asarray(src, dtype=object), return_inverse=True)
+-        self.col_ids, c = np.unique(np.asarray(dst, dtype=object), return_inverse=True)
++        self.row_ids = np.asarray(sorted(set(src)), dtype=object)
++        self.col_ids = np.asarray(sorted(set(dst)), dtype=object)
++        r = index_wallets(src, self.row_ids)
++        c = index_wallets(dst, self.col_ids)
+         m = sparse.coo_matrix(
+             (np.ones(len(r), dtype=np.float64), (r, c)),
+             shape=(len(self.row_ids), len(self.col_ids)),
+@@ -84,8 +92,10 @@
+     accounts as sources, middle accounts and destinations."""
+ 
+     def __init__(self, src: list[str], dst: list[str], amt: list[int]):
+-        self.ids, inv = np.unique(np.asarray(src + dst, dtype=object), return_inverse=True)
+-        r, c = inv[: len(src)], inv[len(src):]
++        self.ids = np.asarray(sorted(set(src).union(dst)), dtype=object)
++        lookup = {name: index for index, name in enumerate(self.ids)}
++        r = np.fromiter((lookup[name] for name in src), dtype=np.int32, count=len(src))
++        c = np.fromiter((lookup[name] for name in dst), dtype=np.int32, count=len(dst))
+         n = len(self.ids)
+         self.matrix = sparse.coo_matrix(
+             (np.asarray(amt, dtype=np.float64), (r, c)), shape=(n, n)

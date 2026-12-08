@@ -1,0 +1,40 @@
+{
+  "method": "eigenspokes",
+  "dataset": "synthetic_size80",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/synthetic_size80.csv",
+  "n_transactions": 25815,
+  "runtime_sec": 0.022068791091442108,
+  "runtime_sec_wall": 0.022068791091442108,
+  "params": {
+    "blocks": 3,
+    "is_directed": true,
+    "matrix_shape": [
+      360,
+      360
+    ],
+    "nnz": 25815,
+    "source": "spartan2 spartan/model/eigenspokes (BGT-M), U[:,k] fix"
+  },
+  "blocks": [
+    {
+      "score": 1,
+      "n_rows": 170,
+      "n_cols": 164,
+      "n_new_nodes": 334
+    },
+    {
+      "score": 2,
+      "n_rows": 80,
+      "n_cols": 80,
+      "n_new_nodes": 94
+    },
+    {
+      "score": 3,
+      "n_rows": 56,
+      "n_cols": 52,
+      "n_new_nodes": 62
+    }
+  ],
+  "n_predicted_nodes": 490,
+  "python": "3.11.9"
+}

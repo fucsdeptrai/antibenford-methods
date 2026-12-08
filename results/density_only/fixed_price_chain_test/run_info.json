@@ -1,0 +1,88 @@
+{
+  "method": "density_only",
+  "dataset": "fixed_price_chain_test",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/fixed_price_chain_test.csv",
+  "n_transactions": 5980,
+  "runtime_sec": 0.2338624163530767,
+  "runtime_sec_wall": 0.2356845000758767,
+  "params": {
+    "blocks": 3,
+    "min_density_ratio": 0.0,
+    "n_blocks_found": 2,
+    "n_nodes": 820,
+    "n_edges": 5980,
+    "edge_weight": "1 (several_peel_weighted with every node score = 1, weight_by='average')",
+    "whole_graph": {
+      "size": 820,
+      "edges": 5980,
+      "density": 7.2926829268292686,
+      "density_ratio": 1.0,
+      "avg_degree": 14.585365853658537,
+      "chi2": 276.4308869021409,
+      "psi": 0.3371108376855377,
+      "pvalue": 4.234226949817076e-55,
+      "digit_hist": [
+        1657,
+        1007,
+        721,
+        563,
+        815,
+        405,
+        309,
+        278,
+        225
+      ]
+    },
+    "source": "antibenford-subgraphs @ 1057e46: several_peel_weighted, init_heap_dict_weighted, peel_by_edge, FibonacciHeap"
+  },
+  "blocks": [
+    {
+      "score": 19.0,
+      "size": 20,
+      "edges": 380,
+      "density": 19.0,
+      "density_ratio": 2.6053511705685617,
+      "avg_degree": 38.0,
+      "chi2": 4419.116191875069,
+      "psi": 220.95580959375343,
+      "pvalue": 0.0,
+      "digit_hist": [
+        0,
+        0,
+        0,
+        0,
+        380,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n_new_nodes": 20
+    },
+    {
+      "score": 7.0,
+      "size": 800,
+      "edges": 5600,
+      "density": 7.0,
+      "density_ratio": 0.9598662207357859,
+      "avg_degree": 14.0,
+      "chi2": 9.743118541244161,
+      "psi": 0.012178898176555202,
+      "pvalue": 0.28352056395953856,
+      "digit_hist": [
+        1657,
+        1007,
+        721,
+        563,
+        435,
+        405,
+        309,
+        278,
+        225
+      ],
+      "n_new_nodes": 800
+    }
+  ],
+  "n_predicted_nodes": 820,
+  "python": "3.11.9"
+}

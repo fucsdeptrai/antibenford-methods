@@ -1,0 +1,25 @@
+{
+  "ground_truth_node_count": 630,
+  "ground_truth_positive_count": 150,
+  "ground_truth_negative_count": 480,
+  "predicted_unique_node_count": 127,
+  "duplicate_predictions_removed": 0,
+  "unknown_prediction_count": 0,
+  "tp": 127,
+  "fp": 0,
+  "fn": 23,
+  "precision": 1.0,
+  "recall": 0.8466666666666667,
+  "f1": 0.9169675090252708,
+  "false_positive_rate": 0.0,
+  "false_positive_nodes": 0,
+  "alert_count": 127,
+  "has_positive_ground_truth": true,
+  "negative_test_pass": false,
+  "per_anomaly_cluster_recall": {
+    "6": 0.54,
+    "7": 1.0,
+    "8": 1.0
+  },
+  "runtime_sec": 0.08704366721212864
+}

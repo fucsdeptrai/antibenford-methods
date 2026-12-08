@@ -1,0 +1,31 @@
+{
+  "runtime_sec": 6.006378749851137,
+  "input_wallets": 1761571,
+  "transactions_excluding_self_loops": 4279799,
+  "global_digit_counts": [
+    1423164,
+    732383,
+    417049,
+    369028,
+    374274,
+    214120,
+    198883,
+    353621,
+    197277
+  ],
+  "predicted_wallets": 6207,
+  "digit_counts_by_rank": {
+    "1": [
+      190206,
+      58224,
+      40504,
+      41696,
+      30088,
+      21756,
+      19488,
+      16861,
+      19104
+    ]
+  },
+  "rank_note": "Histogram 1 is the induced graph of all alerted wallets."
+}

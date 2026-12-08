@@ -1,0 +1,66 @@
+{
+  "dataset": "fixed_price_test",
+  "psi_ratio": 2.0,
+  "max_clusters": null,
+  "runtime_sec": 0.01382887503132224,
+  "node_count": 801,
+  "transaction_count": 5850,
+  "self_loops_skipped": 0,
+  "chi_square": 105.06186373523639,
+  "psi": 0.1311633754497333,
+  "digit_counts": [
+    1647,
+    985,
+    660,
+    558,
+    663,
+    392,
+    357,
+    321,
+    267
+  ],
+  "accepted_cluster_count": 2,
+  "alert_count": 485,
+  "candidates": [
+    {
+      "node_count": 12,
+      "transaction_count": 11,
+      "weighted_density": 227.1558258412191,
+      "chi_square": 127.92178450164673,
+      "psi": 10.66014870847056,
+      "residual_psi": 0.1311633754497333,
+      "digit_counts": [
+        0,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "node_count": 473,
+      "transaction_count": 2984,
+      "weighted_density": 57.01702596552775,
+      "chi_square": 80.47486241930336,
+      "psi": 0.17013712985053564,
+      "residual_psi": 0.01765180430655377,
+      "digit_counts": [
+        770,
+        510,
+        340,
+        299,
+        218,
+        230,
+        226,
+        212,
+        179
+      ],
+      "accepted": true
+    }
+  ]
+}

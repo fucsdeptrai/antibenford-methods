@@ -1,0 +1,19 @@
+{"nodes":779237,"input_edge_rows":1007576,"self_loops_skipped":0,"total_weight":154886487,"initialization_sec":0.358475,"peeling_sec":0.306585,"weighted_density":1542.04347826,"cluster_nodes":46}
+        0.67 real         0.37 user         0.02 sys
+            48611328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3123  page reclaims
+                   3  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+                1897  involuntary context switches
+          2436360757  instructions retired
+          1171418444  cycles elapsed
+            48234880  peak memory footprint

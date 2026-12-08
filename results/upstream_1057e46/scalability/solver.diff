@@ -1,0 +1,113 @@
+--- upstream_1057e46.cpp
++++ ipnw_64_no_loops.cpp
+@@ -18,6 +18,7 @@
+ #include <algorithm>
+ #include <numeric>
+ #include <chrono>
++#include <cinttypes>
+ using namespace std;
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////
+@@ -41,7 +42,7 @@
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////
+ 
+-vector<int> deg;
++vector<int64_t> deg;
+ 
+ struct classcomp {
+   bool operator() (const int& lhs, const int& rhs) const
+@@ -57,37 +58,40 @@
+ 
+   cout << "Finding maximum subgraph density (naive version using BBST)..." << endl;
+ 
+-  vector<int> found_nodes;
++  vector<bool> found_nodes;
+   int iters = atoi(argv[1]);
+ 
+   char* edgelist=argv[2];
+ 
+-  for (int repeat=0; repeat<5; repeat++){
++  const int clusters = argc > 4 ? atoi(argv[4]) : 5;
++  for (int repeat=0; repeat<clusters; repeat++){
+     auto startio = chrono::steady_clock::now();
+     
+     FILE *file;
+     file=fopen(edgelist,"r");
+     int n, m, unused;
+-    fscanf(file,"%u %u", &n, &m);
++    fscanf(file,"%d %d", &n, &m);
++    found_nodes.resize(n);
+ 
+-    int * init_deg = new int[n];
+-    memset(init_deg, 0, sizeof(int) * n);
++    vector<int64_t> init_deg(n);
+     
+-    int * w = new int[n];
+-    memset(w, 0, sizeof(int) * n);
++    vector<int64_t> w(n);
+     
+-    deg.reserve(n);
++    deg.resize(n);
+ 
+-    set<pair<int, int>> * nbrs = new set<pair<int, int>>[n];
++    vector<set<pair<int, int64_t>>> nbrs(n);
+ 
+-    int sum_wts = 0;
++    int64_t sum_wts = 0;
+     cout << "initialized parameters for iteration " << repeat+1 << endl;
+ 
+     for (int i = 0; i < m; i++) {
+-      int p, q, wt;
+-      fscanf(file,"%d %d %d", &p, &q, &wt);
++      int p, q;
++      int64_t wt;
++      fscanf(file,"%d %d %" SCNd64, &p, &q, &wt);
++      if (p == q) continue;
++
+       // if any endpoint has been previously found, ignore the edge.
+-      if(found_nodes.size()>0 && (std::find(found_nodes.begin(), found_nodes.end(), p) != found_nodes.end() || std::find(found_nodes.begin(), found_nodes.end(), q) != found_nodes.end())) {
++      if(found_nodes[p] || found_nodes[q]) {
+           wt=0;
+       } 
+       nbrs[p].insert(make_pair(q,wt));
+@@ -124,7 +128,8 @@
+       }
+           
+       double iter_max_density = (double) sum_wts / n;
+-      int cur_sum_wts = sum_wts, cur_n = n;
++      int64_t cur_sum_wts = sum_wts;
++      int cur_n = n;
+ 
+       fill(exists.begin(), exists.end(), true);
+       iterans = exists;
+@@ -134,9 +139,9 @@
+         int k = *(deg_sorted.begin()); //k = min degree vertex
+         w[k] = deg[k]; //increment vertex weight for the next iteration (self loops)
+         deg_sorted.erase(k); //delete k
+-        for (pair<int, int> j : nbrs[k]) { //decrement degrees of k's neighbors
++        for (pair<int, int64_t> j : nbrs[k]) { //decrement degrees of k's neighbors
+           int nbr = j.first;
+-      	  int nbrwt = j.second;
++      	  int64_t nbrwt = j.second;
+           if (exists[nbr]) {
+             deg_sorted.erase(nbr);
+             deg[nbr] -= nbrwt;
+@@ -145,7 +150,7 @@
+           }
+           exists[k] = false;
+         }
+-        if (iter_max_density < (double) cur_sum_wts / cur_n) {
++        if (cur_n > 0 && iter_max_density < (double) cur_sum_wts / cur_n) {
+           iter_max_density = (double) cur_sum_wts / cur_n;
+           iter_msize = cur_n;
+           iterans = exists;
+@@ -171,7 +176,7 @@
+     for (int i=0;i<n;i++)
+     {
+       if (ans[i]) 
+-        found_nodes.push_back( i);
++        found_nodes[i] = true;
+     }
+     string output_file;
+     ofstream outfile;

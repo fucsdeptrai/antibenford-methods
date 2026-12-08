@@ -1,0 +1,76 @@
+--- run_Holoscope.py
++++ run_Holoscope.py
+@@ -331,9 +331,73 @@
+         bz = self.graphr[z]
+         candfbs = (coef*bz + self.fbs).getA1()
+         return candfbs
++
++    def sparse_frequency_shaving(self):
++        # Frequency-only: removing one row changes its incident columns.
++        candidates = self.A.nonzero()[0]
++        maxint = np.iinfo(np.int64).max // 2
++        scores = np.full(self.nU, maxint, dtype=np.int64)
++        scores[candidates] = self.graphr[candidates, :].dot(self.bsusps)
++        tree = MinTree(scores)
++        user_delta = np.zeros(self.nU)
++        numerator = np.dot(self.fbs, self.bsusps)
++        sink_total = self.bsusps.sum()
++        size = len(candidates)
++
++        for _ in candidates:
++            row, _score = tree.getMin()
++            self.A[row] = 0
++            size -= 1
++            tree.changeVal(row, maxint)
++            lo, hi = self.graphr.indptr[row:row + 2]
++            cols = self.graphr.indices[lo:hi]
++            weights = self.graphr.data[lo:hi]
++            old_counts = self.fbs[cols].copy()
++            old_suspicion = self.bsusps[cols].copy()
++            new_counts = old_counts - weights
++            new_suspicion = self.qfunc(new_counts / self.windegrees[cols])
++            self.fbs[cols] = new_counts
++            self.bsusps[cols] = new_suspicion
++            numerator += (new_counts * new_suspicion - old_counts * old_suspicion).sum()
++            sink_total += (new_suspicion - old_suspicion).sum()
++            estimate = numerator / (size + sink_total) if size else 0.0
++            if estimate >= self.bestvx - max(1.0, abs(self.bestvx)) * 1e-8:
++                numerator = np.dot(self.fbs, self.bsusps)
++                sink_total = self.bsusps.sum()
++                estimate = numerator / (size + sink_total) if size else 0.0
++                if estimate > self.bestvx:
++                    self.bestA = self.A.copy()
++                    self.bestfbs = self.fbs.copy()
++                    self.bestbsusps = self.bsusps.copy()
++                    self.bestvx = estimate
+ 
++            changes = new_suspicion - old_suspicion
++            affected = []
++            for col, change in zip(cols, changes):
++                if change == 0:
++                    continue
++                lo, hi = self.graphc.indptr[col:col + 2]
++                rows = self.graphc.indices[lo:hi]
++                values = self.graphc.data[lo:hi]
++                user_delta[rows] += values * change
++                affected.append(rows)
++            if affected:
++                changed_rows = np.unique(np.concatenate(affected))
++                active_rows = changed_rows[self.A[changed_rows] != 0]
++                for active_row in active_rows:
++                    delta = user_delta[active_row]
++                    if delta:
++                        tree.changeVal(active_row, delta)
++                user_delta[changed_rows] = 0
++            self.vxs.append(estimate)
++
++        self.vx = self.vxs[-1]
++        return 0
++
+     #@profile
+     def greedyshaving(self):
++        if self.ptype == [Ptype.freq] and self.aggmethod == 'sum':
++            return self.sparse_frequency_shaving()
+         '''greedy algorithm'''
+         maxint = np.iinfo(np.int64).max//2
+         delscores = np.array([maxint]*self.nU)

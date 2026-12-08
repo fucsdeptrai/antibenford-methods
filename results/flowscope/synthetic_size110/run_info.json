@@ -1,0 +1,46 @@
+{
+  "method": "flowscope",
+  "dataset": "synthetic_size110",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/synthetic_size110.csv",
+  "n_transactions": 33400,
+  "runtime_sec": 0.34707599971443415,
+  "runtime_sec_wall": 0.34707599971443415,
+  "params": {
+    "blocks": 3,
+    "level": 0,
+    "alpha": 4,
+    "maxsize": -1,
+    "layers": "same N x N amount-weighted matrix for A->M and M->C",
+    "matrix_shape": [
+      810,
+      810
+    ],
+    "nnz": 33400,
+    "source": "spartan2 spartan/model/flowscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 0.0,
+      "n_sources": 810,
+      "n_middle": 0,
+      "n_destinations": 810,
+      "n_new_nodes": 810
+    },
+    {
+      "score": 0.0,
+      "n_sources": 0,
+      "n_middle": 810,
+      "n_destinations": 810,
+      "n_new_nodes": 0
+    },
+    {
+      "score": 0.0,
+      "n_sources": 0,
+      "n_middle": 810,
+      "n_destinations": 810,
+      "n_new_nodes": 0
+    }
+  ],
+  "n_predicted_nodes": 810,
+  "python": "3.11.9"
+}

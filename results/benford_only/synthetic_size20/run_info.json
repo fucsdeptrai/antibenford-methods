@@ -1,0 +1,82 @@
+{
+  "method": "benford_only",
+  "dataset": "synthetic_size20",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/synthetic_size20.csv",
+  "n_transactions": 16200,
+  "runtime_sec": 0.074369250331074,
+  "runtime_sec_wall": 0.07618695870041847,
+  "params": {
+    "alpha": 0.05,
+    "bonferroni_cutoff": 9.25925925925926e-05,
+    "n_nodes": 540,
+    "n_edges": 16200,
+    "rank_meaning": "node rank by s(u), descending",
+    "alerted_subgraph": {
+      "size": 4,
+      "edges": 2,
+      "density": 0.5,
+      "density_ratio": 0.016666666666666666,
+      "avg_degree": 1.0,
+      "chi2": 14.007845559302192,
+      "psi": 3.501961389825548,
+      "pvalue": 0.08156115372817438,
+      "digit_hist": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "whole_graph": {
+      "size": 540,
+      "edges": 16200,
+      "density": 30.0,
+      "density_ratio": 1.0,
+      "avg_degree": 60.0,
+      "chi2": 7.715436987991458,
+      "psi": 0.014287846274058255,
+      "pvalue": 0.4617491164722115,
+      "digit_hist": [
+        4914,
+        2932,
+        2035,
+        1508,
+        1274,
+        1100,
+        918,
+        791,
+        728
+      ]
+    },
+    "source": "antibenford-subgraphs @ 1057e46: node_chisquare, get_start_digit"
+  },
+  "blocks": [
+    {
+      "score": 39.70645309008513,
+      "pvalue": 3.6333124426631714e-06,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 37.51402940145503,
+      "pvalue": 9.255109289954645e-06,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 32.4163096468129,
+      "pvalue": 7.843066157364346e-05,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 32.37496824282645,
+      "pvalue": 7.978259425731365e-05,
+      "n_new_nodes": 1
+    }
+  ],
+  "n_predicted_nodes": 4,
+  "python": "3.11.9"
+}

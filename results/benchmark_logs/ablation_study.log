@@ -1,0 +1,59 @@
+[fixed_price_chain_test] nodes=820 edges=5980 pairs=5790 peel on transactions
+  AB      raw         alerts= 491 P=0.00 R=0.00 F1=0.00 FP=491 t=0.21s
+  AB      thresholded alerts=  20 P=0.00 R=0.00 F1=0.00 FP= 20 t=0.21s
+  AB-thm2 raw         alerts= 491 P=0.00 R=0.00 F1=0.00 FP=491 t=0.21s
+  AB-thm2 thresholded alerts=  20 P=0.00 R=0.00 F1=0.00 FP= 20 t=0.21s
+  B-only  raw         alerts= 491 P=0.00 R=0.00 F1=0.00 FP=491 t=0.10s
+  B-only  thresholded alerts=  20 P=0.00 R=0.00 F1=0.00 FP= 20 t=0.10s
+  D-only  raw         alerts= 820 P=0.00 R=0.00 F1=0.00 FP=820 t=0.19s
+  D-only  thresholded alerts=  20 P=0.00 R=0.00 F1=0.00 FP= 20 t=0.19s
+[fixed_price_test] nodes=801 edges=5850 pairs=5850 peel on transactions
+  AB      raw         alerts= 495 P=0.00 R=0.00 F1=0.00 FP=495 t=0.22s
+  AB      thresholded alerts=  12 P=0.00 R=0.00 F1=0.00 FP= 12 t=0.22s
+  AB-thm2 raw         alerts= 495 P=0.00 R=0.00 F1=0.00 FP=495 t=0.22s
+  AB-thm2 thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.22s
+  B-only  raw         alerts= 495 P=0.00 R=0.00 F1=0.00 FP=495 t=0.10s
+  B-only  thresholded alerts=   1 P=0.00 R=0.00 F1=0.00 FP=  1 t=0.10s
+  D-only  raw         alerts= 801 P=0.00 R=0.00 F1=0.00 FP=801 t=0.09s
+  D-only  thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.09s
+[synthetic_size110] nodes=810 edges=33400 pairs=33400 peel on transactions
+  AB      raw         alerts= 330 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.26s
+  AB      thresholded alerts= 330 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.26s
+  AB-thm2 raw         alerts= 330 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.26s
+  AB-thm2 thresholded alerts= 330 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.26s
+  B-only  raw         alerts= 330 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.10s
+  B-only  thresholded alerts= 331 P=1.00 R=1.00 F1=1.00 FP=  1 t=0.10s
+  D-only  raw         alerts= 810 P=0.41 R=1.00 F1=0.58 FP=480 t=0.08s
+  D-only  thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.08s
+[synthetic_size20] nodes=540 edges=16200 pairs=16200 peel on transactions
+  AB      raw         alerts= 535 P=0.11 R=1.00 F1=0.20 FP=475 t=0.10s
+  AB      thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.10s
+  AB-thm2 raw         alerts= 535 P=0.11 R=1.00 F1=0.20 FP=475 t=0.10s
+  AB-thm2 thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.10s
+  B-only  raw         alerts= 535 P=0.11 R=1.00 F1=0.20 FP=475 t=0.07s
+  B-only  thresholded alerts=   4 P=1.00 R=0.07 F1=0.12 FP=  0 t=0.07s
+  D-only  raw         alerts= 540 P=0.11 R=1.00 F1=0.20 FP=480 t=0.04s
+  D-only  thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.04s
+[synthetic_size50] nodes=630 edges=20347 pairs=20347 peel on transactions
+  AB      raw         alerts= 150 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.18s
+  AB      thresholded alerts= 150 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.18s
+  AB-thm2 raw         alerts= 150 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.18s
+  AB-thm2 thresholded alerts= 150 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.18s
+  B-only  raw         alerts= 150 P=0.98 R=0.98 F1=0.98 FP=  3 t=0.08s
+  B-only  thresholded alerts= 127 P=1.00 R=0.85 F1=0.92 FP=  0 t=0.08s
+  D-only  raw         alerts= 630 P=0.24 R=1.00 F1=0.38 FP=480 t=0.05s
+  D-only  thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.05s
+[synthetic_size80] nodes=720 edges=25815 pairs=25815 peel on transactions
+  AB      raw         alerts= 240 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.22s
+  AB      thresholded alerts= 240 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.22s
+  AB-thm2 raw         alerts= 240 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.22s
+  AB-thm2 thresholded alerts= 240 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.22s
+  B-only  raw         alerts= 240 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.09s
+  B-only  thresholded alerts= 239 P=1.00 R=1.00 F1=1.00 FP=  0 t=0.09s
+  D-only  raw         alerts= 720 P=0.33 R=1.00 F1=0.50 FP=480 t=0.05s
+  D-only  thresholded alerts=   0 P=0.00 R=0.00 F1=0.00 FP=  0 t=0.05s
+[ethereum_clean] nodes=76873 edges=1697301 pairs=550101 peel on transactions
+    AB pass 1: |S|=2 (92.7s), 1673485 edges left
+    AB pass 2: |S|=2 (152.9s), 1596897 edges left
+    AB pass 3: |S|=2 (97.0s), 1518943 edges left
+    D-only pass 1: |S|=3 (172.4s), 1613562 edges left

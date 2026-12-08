@@ -1,0 +1,170 @@
+initial...
+Considering +[topology] 
+matrix size: 308270 x 672314	#edges: 1438641.0
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+::::Finish Init @  1.6035477919504046
+fast greedy algorithm ...
+process 1-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 2806.6512278124083
+=== === improved opt size: 1
+=== === improved opt value: 2806.6512278124083
+process 2-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 159
+*** *** shaving opt value: 36.9703218440303
+process 3-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 27.779069858719254
+process 4-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 214.88639983942466
+process 5-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 2
+*** *** shaving opt value: 1.6987349637225726
+process 6-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 14
+*** *** shaving opt value: 41.92118619233384
+process 7-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 24.41302960412386
+process 8-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 10
+*** *** shaving opt value: 30.50491364547067
+process 9-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 3
+*** *** shaving opt value: 1.227292180363403
+process 10-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 151.9943696031504
+::::Finish Algorithm @  3.61305695772171
+removing 1 rows from graph
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+::::Finish Init @  1.5764523749239743
+fast greedy algorithm ...
+process 1-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 159
+*** *** shaving opt value: 36.9703218440303
+=== === improved opt size: 159
+=== === improved opt value: 36.9703218440303
+process 2-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 27.779069858719254
+process 3-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 214.88639983942466
+=== === improved opt size: 1
+=== === improved opt value: 214.88639983942466
+process 4-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 2
+*** *** shaving opt value: 1.6987349637225726
+process 5-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 14
+*** *** shaving opt value: 41.92118619233384
+process 6-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 24.41302960412386
+process 7-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 10
+*** *** shaving opt value: 30.50491364547067
+process 8-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 3
+*** *** shaving opt value: 1.227292180363403
+process 9-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 151.9943696031504
+process 10-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 52.93339855789729
+::::Finish Algorithm @  3.5217978339642286
+removing 1 rows from graph
+alg: fastgreedy
+	+ # of singlular vectors: 10
+
+initial start
+::::Finish Init @  1.6317582498304546
+fast greedy algorithm ...
+process 1-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 159
+*** *** shaving opt value: 36.9703218440303
+=== === improved opt size: 159
+=== === improved opt value: 36.9703218440303
+process 2-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 27.779069858719254
+process 3-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 2
+*** *** shaving opt value: 1.6987349637225726
+process 4-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 14
+*** *** shaving opt value: 41.92118619233384
+=== === improved opt size: 14
+=== === improved opt value: 41.92118619233384
+process 5-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 24.41302960412386
+process 6-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 10
+*** *** shaving opt value: 30.50491364547067
+process 7-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 3
+*** *** shaving opt value: 1.227292180363403
+process 8-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 151.9943696031504
+=== === improved opt size: 1
+=== === improved opt value: 151.9943696031504
+process 9-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 52.93339855789729
+process 10-th singular vector
+*** *** shaving ...
+*** *** shaving opt size: 1
+*** *** shaving opt value: 45.52812021753463
+::::Finish Algorithm @  3.5958321248181164
+block1: 
+	objective value 2806.6512278124083
+	Node size: 1 x 0, edge size 0.0
+	Row and nonzero columns 1 x 1, edge size: 6692.0 with camouflage.
+block2: 
+	objective value 214.88639983942466
+	Node size: 1 x 0, edge size 0.0
+	Row and nonzero columns 1 x 4, edge size: 2570.0 with camouflage.
+block3: 
+	objective value 151.9943696031504
+	Node size: 1 x 0, edge size 0.0
+	Row and nonzero columns 1 x 1, edge size: 1214.0 with camouflage.

@@ -1,0 +1,46 @@
+{
+  "method": "holoscope",
+  "dataset": "fixed_price_test",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/fixed_price_test.csv",
+  "n_transactions": 5850,
+  "runtime_sec": 0.5590398753993213,
+  "runtime_sec_wall": 1.1275259582325816,
+  "params": {
+    "alg": "fastgreedy",
+    "eps": 1.6,
+    "numSing": 10,
+    "qfun": "exp",
+    "b": 32,
+    "level": 0,
+    "cols": "level",
+    "blocks": 3,
+    "blocks_found": 2,
+    "note": "block 3 failed (ARPACK error -9: Starting vector is zero.); graph exhausted, kept 2 block(s)",
+    "matrix_shape": [
+      700,
+      101
+    ],
+    "nnz": 5850,
+    "source": "spartan2 spartan/model/holoscope (BGT-M)"
+  },
+  "blocks": [
+    {
+      "score": 1.8308726306987584,
+      "n_rows": 250,
+      "n_cols": 1,
+      "n_level_cols": 1,
+      "n_nnz_cols": 101,
+      "n_new_nodes": 251
+    },
+    {
+      "score": 2.2746807212866433,
+      "n_rows": 450,
+      "n_cols": 1,
+      "n_level_cols": 1,
+      "n_nnz_cols": 100,
+      "n_new_nodes": 451
+    }
+  ],
+  "n_predicted_nodes": 702,
+  "python": "3.11.9"
+}

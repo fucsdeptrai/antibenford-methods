@@ -1,0 +1,162 @@
+{
+  "method": "benford_only",
+  "dataset": "fixed_price_chain_test",
+  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/AntiBenford_Data_Handoff_v2/data/fixed_price_chain_test.csv",
+  "n_transactions": 5980,
+  "runtime_sec": 0.10842504166066647,
+  "runtime_sec_wall": 0.10933991614729166,
+  "params": {
+    "alpha": 0.05,
+    "bonferroni_cutoff": 6.097560975609757e-05,
+    "n_nodes": 820,
+    "n_edges": 5980,
+    "rank_meaning": "node rank by s(u), descending",
+    "alerted_subgraph": {
+      "size": 20,
+      "edges": 380,
+      "density": 19.0,
+      "density_ratio": 2.6053511705685617,
+      "avg_degree": 38.0,
+      "chi2": 4419.116191875069,
+      "psi": 220.95580959375343,
+      "pvalue": 0.0,
+      "digit_hist": [
+        0,
+        0,
+        0,
+        0,
+        380,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "whole_graph": {
+      "size": 820,
+      "edges": 5980,
+      "density": 7.2926829268292686,
+      "density_ratio": 1.0,
+      "avg_degree": 14.585365853658537,
+      "chi2": 276.4308869021409,
+      "psi": 0.3371108376855377,
+      "pvalue": 4.234226949817076e-55,
+      "digit_hist": [
+        1657,
+        1007,
+        721,
+        563,
+        815,
+        405,
+        309,
+        278,
+        225
+      ]
+    },
+    "source": "antibenford-subgraphs @ 1057e46: node_chisquare, get_start_digit"
+  },
+  "blocks": [
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    },
+    {
+      "score": 441.9116191875069,
+      "pvalue": 1.998876558468485e-90,
+      "n_new_nodes": 1
+    }
+  ],
+  "n_predicted_nodes": 20,
+  "python": "3.11.9"
+}

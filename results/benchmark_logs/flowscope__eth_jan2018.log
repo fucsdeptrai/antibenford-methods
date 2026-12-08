@@ -1,0 +1,19 @@
+[flowscope] eth_jan2018: 1761571 nodes in 3 block(s) [1761571, 1761571, 1761571] runtime=812.932s -> /Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/results/flowscope/eth_jan2018
+      920.30 real       238.28 user       143.18 sys
+          2280816640  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            21250665  page reclaims
+                 269  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              188033  voluntary context switches
+             4340107  involuntary context switches
+       2937773081815  instructions retired
+       1122994445788  cycles elapsed
+          4374679440  peak memory footprint

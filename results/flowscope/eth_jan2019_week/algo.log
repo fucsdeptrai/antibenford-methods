@@ -1,0 +1,31 @@
+you are running with  3  partite graph
+this is the cpu version of FlowScope
+start  greedy
+initial score of g(S): -2.446269540532778e+57
+best delete number :  2337708
+nodes number remaining:  1 0 1 
+matrix mass remaining:  -1.9981467697883438e+46 -2.220440597927297e+48 
+best score of g(S):  7.719472615850623e+59
+min value of the tree :  (459939, 0.0) (0, inf) (459939, 3.4967568471296017e+46) 
+the block size is: 1 1 1 
+
+this is the cpu version of FlowScope
+start  greedy
+initial score of g(S): -1.2572478427517111e+57
+best delete number :  2337670
+nodes number remaining:  4 0 3 
+matrix mass remaining:  -3.2469885009060587e+46 -2.121425289245821e+48 
+best score of g(S):  1.0860826158608237e+59
+min value of the tree :  (281099, 0.0) (0, inf) (120888, 0.0) 
+the block size is: 8 2 31 
+
+this is the cpu version of FlowScope
+start  greedy
+initial score of g(S): -1.2526345108986797e+57
+best delete number :  2337703
+nodes number remaining:  2 0 2 
+matrix mass remaining:  4.906163943676737e+45 -8.658459454850002e+47 
+best score of g(S):  5.573432769373053e+58
+min value of the tree :  (596277, 0.0) (0, inf) (602574, 0.0) 
+the block size is: 3 2 3 
+

@@ -1,0 +1,65 @@
+--- run_ablations.py
++++ run_ablations_fast.py
+@@ -168,27 +168,25 @@
+     # combine root nodes of equal degree to consolidate the heap
+     # by creating a list of unordered binomial trees
+     def consolidate(self):
+-        A = [None] * self.total_nodes
++        A = {}
+         nodes = [w for w in self.iterate(self.root_list)]
+         for w in range(0, len(nodes)):
+             x = nodes[w]
+             d = x.degree
+-            while A[d] != None:
+-                y = A[d]
++            while d in A:
++                y = A.pop(d)
+                 if x.key > y.key:
+                     temp = x
+                     x, y = y, temp
+                 self.heap_link(y, x)
+-                A[d] = None
+                 d += 1
+             A[d] = x
+         # find new min node - no need to reconstruct new root list below
+         # because root list was iteratively changing as we were moving
+         # nodes around in the above loop
+-        for i in range(0, len(A)):
+-            if A[i] is not None:
+-                if A[i].key <= self.min_node.key:
+-                    self.min_node = A[i]
++        for rank in sorted(A):
++            if A[rank].key <= self.min_node.key:
++                self.min_node = A[rank]
+ 
+     # actual linking of one node to another in the root list
+     # while also updating the child linked list
+@@ -291,6 +289,7 @@
+     node_list = list(node_dict.keys())
+     max_avg = avg_degree
+     S_size = n
++    removed_nodes = []
+ 
+     for i in range(n - least_nodes):
+ 
+@@ -309,17 +308,18 @@
+                             pass
+ 
+         del node_dict[node_to_remove]
++        removed_nodes.append(node_to_remove)
+     
+         avg_degree = (float)(total_degree) / (n - i - 1)
+         
+         if max_avg < avg_degree:
+             max_avg = avg_degree
+-            node_list = list(node_dict.keys())
+             S_size = n - i - 1
+         if log and i%log_interval==0:
+             print('iteration', i, 'to remove node', node_to_remove)
+             print(fib_heap.total_nodes, avg_degree, max_avg)
+-    return max_avg, node_list, S_size
++    removed_at_max = set(removed_nodes[:n - S_size])
++    return max_avg, [node for node in node_list if node not in removed_at_max], S_size
+ 
+ # init function for peel_by_edge.
+ def init_heap_dict_weighted(edgelist):
