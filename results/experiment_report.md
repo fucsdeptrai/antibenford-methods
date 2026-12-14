@@ -2,16 +2,15 @@
 
 ## Benchmark của nhóm
 
-Đã kiểm chứng 49 tổ hợp chính gồm 7 phương pháp trên 7 bộ dữ liệu, 12 lượt đo độ nhạy hệ số hậu kiểm của AntiBenford, 112 cấu hình ablation và 4 lượt bổ sung HoloScope với `--cols nnz`. Sáu bộ có nhãn được chấm bằng `evaluate.py`. Các bộ Ethereum của tác giả và của nhóm dùng số ví được cảnh báo, runtime và phân phối chữ số đầu. [CSV tổng hợp](benchmark_comparison.csv)
+Đã kiểm chứng 42 tổ hợp chính gồm 6 phương pháp trên 7 bộ dữ liệu, 12 lượt đo độ nhạy hệ số hậu kiểm của AntiBenford, 112 cấu hình ablation và 4 lượt bổ sung HoloScope với `--cols nnz`. Sáu bộ có nhãn được chấm bằng `evaluate.py`. Các bộ Ethereum của tác giả và của nhóm dùng số ví được cảnh báo, runtime và phân phối chữ số đầu. [CSV tổng hợp](benchmark_comparison.csv)
 
 ### Synthetic có nhãn
 
-Cỡ là số ví trong mỗi cụm bất thường cài sẵn. Mỗi bộ có ba cụm dương tính với ID 6, 7 và 8.
+Cỡ là số ví trong mỗi cụm bất thường cài sẵn. Mỗi bộ có ba cụm dương tính với ID 6, 7 và 8. Các bảng synthetic và đồng giá dưới đây chấm theo ví bằng `evaluate.py` trên lần chạy cũ của ba đối thủ. Lần chạy lại bằng spartan2 release 0.1.3-post4, chấm theo cách của paper (Hình 2, tính cả ví gửi lẫn ví nhận), nằm ở [paper_comparison/summary.md](paper_comparison/summary.md).
 
 | Phương pháp | F1 cỡ 20 | F1 cỡ 50 | F1 cỡ 80 | F1 cỡ 110 |
 | --- | ---: | ---: | ---: | ---: |
 | AntiBenford | 0,000 | 1,000 | 1,000 | 1,000 |
-| Fraudar | 0,200 | 0,385 | 0,500 | 0,579 |
 | HoloScope | 0,190 | 0,333 | 0,401 | 0,455 |
 | EigenSpokes | 0,000 | 0,000 | 0,553 | 0,982 |
 | FlowScope | 0,200 | 0,385 | 0,500 | 0,579 |
@@ -26,7 +25,6 @@ Các bảng chi tiết ghi Precision, Recall, số ví được tìm đúng (TP)
 | Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | AntiBenford | 0,000 | 0,000 | 0,000 | 0 | 0 | 60 | 0,000 / 0,000 / 0,000 | 0,0127 |
-| Fraudar | 0,111 | 1,000 | 0,200 | 60 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,0707 |
 | HoloScope | 0,116 | 0,533 | 0,190 | 32 | 245 | 28 | 0,550 / 0,550 / 0,500 | 0,1514 |
 | EigenSpokes | 0,000 | 0,000 | 0,000 | 0 | 402 | 60 | 0,000 / 0,000 / 0,000 | 0,0135 |
 | FlowScope | 0,111 | 1,000 | 0,200 | 60 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1650 |
@@ -41,7 +39,6 @@ Các bảng chi tiết ghi Precision, Recall, số ví được tìm đúng (TP)
 | Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | AntiBenford | 1,000 | 1,000 | 1,000 | 150 | 0 | 0 | 1,000 / 1,000 / 1,000 | 0,0601 |
-| Fraudar | 0,238 | 1,000 | 0,385 | 150 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,0806 |
 | HoloScope | 0,245 | 0,520 | 0,333 | 78 | 240 | 72 | 0,500 / 0,540 / 0,520 | 0,1652 |
 | EigenSpokes | 0,000 | 0,000 | 0,000 | 0 | 425 | 150 | 0,000 / 0,000 / 0,000 | 0,0176 |
 | FlowScope | 0,238 | 1,000 | 0,385 | 150 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,2109 |
@@ -56,7 +53,6 @@ Các bảng chi tiết ghi Precision, Recall, số ví được tìm đúng (TP)
 | Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | AntiBenford | 1,000 | 1,000 | 1,000 | 240 | 0 | 0 | 1,000 / 1,000 / 1,000 | 0,0693 |
-| Fraudar | 0,333 | 1,000 | 0,500 | 240 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1071 |
 | HoloScope | 0,332 | 0,508 | 0,401 | 122 | 246 | 118 | 0,512 / 0,500 / 0,512 | 0,2527 |
 | EigenSpokes | 0,412 | 0,842 | 0,553 | 202 | 288 | 38 | 1,000 / 0,525 / 1,000 | 0,0221 |
 | FlowScope | 0,333 | 1,000 | 0,500 | 240 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,2611 |
@@ -71,7 +67,6 @@ Các bảng chi tiết ghi Precision, Recall, số ví được tìm đúng (TP)
 | Phương pháp | Precision | Recall | F1 | TP | FP | FN | Recall cụm 6 / 7 / 8 | Runtime (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | AntiBenford | 1,000 | 1,000 | 1,000 | 330 | 0 | 0 | 1,000 / 1,000 / 1,000 | 0,0838 |
-| Fraudar | 0,407 | 1,000 | 0,579 | 330 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,1322 |
 | HoloScope | 0,408 | 0,515 | 0,455 | 170 | 247 | 160 | 0,518 / 0,518 / 0,509 | 0,3877 |
 | EigenSpokes | 0,965 | 1,000 | 0,982 | 330 | 12 | 0 | 1,000 / 1,000 / 1,000 | 0,0272 |
 | FlowScope | 0,407 | 1,000 | 0,579 | 330 | 480 | 0 | 1,000 / 1,000 / 1,000 | 0,3471 |
@@ -82,12 +77,11 @@ Các bảng chi tiết ghi Precision, Recall, số ví được tìm đúng (TP)
 
 ### Kiểm thử giao dịch đồng giá hợp lệ
 
-Mọi ví trong hai bộ này đều hợp lệ. Tỷ lệ cảnh báo nhầm bằng số ví bị cảnh báo chia cho tổng số ví. Bài kiểm thử đạt khi số cảnh báo bằng 0. Cả bảy phương pháp đều có cảnh báo ở hai bộ trong cấu hình chính.
+Mọi ví trong hai bộ này đều hợp lệ. Tỷ lệ cảnh báo nhầm bằng số ví bị cảnh báo chia cho tổng số ví. Bài kiểm thử đạt khi số cảnh báo bằng 0. Cả sáu phương pháp đều có cảnh báo ở hai bộ trong cấu hình chính.
 
 | Phương pháp | Tiệm phở · FP / tổng ví | Tỷ lệ | Chuỗi cửa hàng · FP / tổng ví | Tỷ lệ |
 | --- | ---: | ---: | ---: | ---: |
 | AntiBenford | 485/801 | 60,55% | 491/820 | 59,88% |
-| Fraudar | 801/801 | 100,00% | 820/820 | 100,00% |
 | HoloScope | 702/801 | 87,64% | 722/820 | 88,05% |
 | EigenSpokes | 340/801 | 42,45% | 548/820 | 66,83% |
 | FlowScope | 801/801 | 100,00% | 820/820 | 100,00% |
@@ -101,12 +95,13 @@ Bộ `ethereum_clean` có 1.697.301 giao dịch và 76.873 ví. Bảng ghi số 
 | Phương pháp | Số ví được cảnh báo | Runtime (s) | Chữ số đầu |
 | --- | ---: | ---: | --- |
 | AntiBenford | 148 | 9,94 | [Biểu đồ](antibenford/ethereum_clean/digit_distribution.png) |
-| Fraudar | 4.676 | 10,79 | [Biểu đồ](fraudar/ethereum_clean/digit_distribution.png) |
-| HoloScope | 12 | 5,27 | [Biểu đồ](holoscope/ethereum_clean/digit_distribution.png) |
-| EigenSpokes | 109 | 2,95 | [Biểu đồ](eigenspokes/ethereum_clean/digit_distribution.png) |
-| FlowScope | 38 | 23,23 | [Biểu đồ](flowscope/ethereum_clean/digit_distribution.png) |
+| HoloScope | 509 | 13,98 | [Biểu đồ](holoscope/ethereum_clean/digit_distribution.png) |
+| EigenSpokes | 65 | 9,22 | [Biểu đồ](eigenspokes/ethereum_clean/digit_distribution.png) |
+| FlowScope | 38 | 40,57 | [Biểu đồ](flowscope/ethereum_clean/digit_distribution.png) |
 | Benford-only | 4.984 | 10,75 | [Biểu đồ](benford_only/ethereum_clean/digit_distribution.png) |
 | Density-only | 11 | 354,00 | [Biểu đồ](density_only/ethereum_clean/digit_distribution.png) |
+
+HoloScope, EigenSpokes và FlowScope được chạy lại bằng spartan2 release 0.1.3-post4 với mặc định như paper: HoloScope lấy mọi cột có điểm khác 0 (`--cols nnz`), EigenSpokes dùng k = 10 trên ma trận gửi × nhận và chỉ trả ví gửi. Lần chạy trước dùng `--cols level` cho HoloScope và cấu hình EigenSpokes khác, nên số ví cảnh báo khác bảng cũ.
 
 ### Ablation và phạm vi so sánh
 
@@ -126,19 +121,18 @@ Hai tháng khớp số ví và giao dịch trong Bảng 1. Tuần đầu tháng 
 
 ## So sánh trên giao dịch Ethereum gốc
 
-Đã chạy đủ 21 tổ hợp gồm 7 phương pháp trên 3 bộ dữ liệu giao dịch bổ sung. Bảng ghi số ví được cảnh báo. Tệp CSV ghi thêm quy mô đầu vào và runtime từng lượt. [Kết quả Ethereum bổ sung](ethereum_expanded_comparison.csv)
+Đã chạy đủ 18 tổ hợp gồm 6 phương pháp trên 3 bộ dữ liệu giao dịch bổ sung. Bảng ghi số ví được cảnh báo. Tệp CSV ghi thêm quy mô đầu vào và runtime từng lượt. [Kết quả Ethereum bổ sung](ethereum_expanded_comparison.csv)
 
 | Phương pháp | ETH-Jan-2018 | Tuần đầu tháng 1/2019 | ETH-Jan-2019 |
 | --- | ---: | ---: | ---: |
 | AntiBenford | 180 | 31 | 93 |
-| Fraudar | 1.663 | 377 | 2.243 |
-| HoloScope | 17 | 3 | 158 |
-| EigenSpokes | 478 | 239 | 381 |
+| HoloScope | 119 | 9 | 2.406 |
+| EigenSpokes | 37 | 245 | 71 |
 | FlowScope | 1.761.571 | 48 | 29 |
 | Benford-only | 6.207 | 6.370 | 30.710 |
 | Density-only | 13 | 11 | 16 |
 
-FlowScope cảnh báo toàn bộ ví trên bộ ETH-Jan-2018 với đầu vào và tham số đã dùng. Ethereum thiếu nhãn đối chứng để tính Precision, Recall và F1.
+FlowScope cảnh báo toàn bộ ví trên bộ ETH-Jan-2018 với đầu vào và tham số đã dùng. Ba đối thủ dùng cùng bản chạy lại bằng spartan2 release 0.1.3-post4 như mục trên. Runtime trong CSV của tuần và tháng 1/2019 đo với BLAS đa luồng, của tháng 1/2018 đo một luồng. Ethereum thiếu nhãn đối chứng để tính Precision, Recall và F1.
 
 ## Mở rộng trên năm đồ thị 2019
 

@@ -1,4 +1,4 @@
-"""Shared I/O helpers for the baseline runners (Fraudar, HoloScope, EigenSpokes).
+"""Shared I/O helpers for the baseline runners (HoloScope, EigenSpokes, FlowScope).
 
 Each runner holds the authors' original algorithm code inline (marked
 ``# ORIGINAL``), unmodified apart from documented ``# [PATCH ...]`` lines.
@@ -131,7 +131,7 @@ def base_parser(description: str) -> argparse.ArgumentParser:
         default=REPO_ROOT / "results",
         help="results root; files go to <root>/<method>/<dataset>/ (default: <repo>/results)",
     )
-    ap.add_argument("--seed", type=int, default=0, help="NumPy seed (ARPACK start vector in svds)")
+    ap.add_argument("--seed", type=int, default=0, help="seed for np.random and for the ARPACK start vector in svds (see seeded_svds)")
     ap.add_argument("--verbose", action="store_true", help="echo the original code's prints to the console")
     return ap
 
@@ -171,6 +171,30 @@ def _json_default(o):
     return str(o)
 
 
+@contextlib.contextmanager
+def seeded_svds(seed: int):
+    """Since SciPy 1.15, svds draws its ARPACK start vector from np.random.default_rng()
+    when no rng/random_state/v0 is given, so np.random.seed no longer fixes it and the
+    singular vectors (sign, and basis of near-equal singular values) change from run to
+    run. The original code calls slin.svds(...) without those arguments; this wrapper
+    supplies rng=default_rng(seed), restarted for each dataset, and changes nothing else."""
+    import scipy.sparse.linalg as slin
+
+    original = slin.svds
+    rng = np.random.default_rng(seed)
+
+    def svds(*a, **kw):
+        if "v0" not in kw and "rng" not in kw and "random_state" not in kw and len(a) < 6:
+            kw["rng"] = rng
+        return original(*a, **kw)
+
+    slin.svds = svds
+    try:
+        yield
+    finally:
+        slin.svds = original
+
+
 def run_all(method: str, args, detect) -> None:
     """detect(src, dst, amt, args) -> (blocks, params). Timed from after CSV load
     until node sets exist (handoff runtime rule); writing files is excluded."""
@@ -180,7 +204,7 @@ def run_all(method: str, args, detect) -> None:
         np.random.seed(args.seed)
         log = io.StringIO()
         sink = contextlib.nullcontext() if args.verbose else contextlib.redirect_stdout(log)
-        with sink:
+        with sink, seeded_svds(args.seed):
             t0 = time.perf_counter()
             blocks, params = detect(src, dst, amt, args)
             wall = time.perf_counter() - t0

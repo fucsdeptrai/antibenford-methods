@@ -1,13 +1,12 @@
 # Baseline cho AntiBenford
 
-Thư mục này chứa bốn phương pháp tìm subgraph dày dùng để so sánh với AntiBenford.
+Thư mục này chứa ba phương pháp tìm subgraph dày dùng để so sánh với AntiBenford.
 
 | File | Phương pháp | Paper so sánh trên |
 |---|---|---|
 | `run_eigenspokes.py` | EigenSpokes | Synthetic (Hình 2), runtime Ethereum (Hình 5b) |
 | `run_Holoscope.py` | HoloScope | Synthetic (Hình 2), runtime Ethereum (Hình 5b) |
 | `run_flowscope.py` | FlowScope | Ethereum (mục 4.3), runtime (Hình 5b) |
-| `run_fraudar.py` | Fraudar | Không có trong paper |
 | `_common.py` | Đọc CSV, dựng ma trận, đo runtime, ghi kết quả | |
 
 Mỗi file `run_*.py` chứa nguyên văn code thuật toán của tác giả trong các khối `# ORIGINAL: ...`. Khối `# RUNNER` ở cuối file chỉ đọc và ghi dữ liệu, không có logic thuật toán.
@@ -17,7 +16,6 @@ Mỗi file `run_*.py` chứa nguyên văn code thuật toán của tác giả tr
 Chạy từ thư mục gốc của repo. Không truyền tham số thì chạy cả sáu bộ benchmark trong `data/`:
 
 ```bash
-python AntiBenford_Data_Handoff_v2/methods/run_fraudar.py
 python AntiBenford_Data_Handoff_v2/methods/run_Holoscope.py synthetic_size80
 python AntiBenford_Data_Handoff_v2/methods/run_eigenspokes.py
 python AntiBenford_Data_Handoff_v2/methods/run_flowscope.py data/ethereum_clean.csv
@@ -35,39 +33,26 @@ Tham số chung là `-k` (số khối, mặc định 3), `--output-root` và `--
 
 | Phương pháp | Tác giả và paper | Người viết code |
 |---|---|---|
-| Fraudar | Bryan Hooi, Hyun Ah Song, Alex Beutel, Neil Shah, Kijung Shin, Christos Faloutsos. *FRAUDAR: Bounding Graph Fraud in the Face of Camouflage*. KDD 2016. | Bryan Hooi |
 | HoloScope | Shenghua Liu, Bryan Hooi, Christos Faloutsos. *HoloScope: Topology-and-Spike Aware Fraud Detection*. CIKM 2017. | Shenghua Liu và nhóm BGT-M (spartan2) |
 | EigenSpokes | B. Aditya Prakash, Ashwin Sridharan, Mukund Seshadri, Sridhar Machiraju, Christos Faloutsos. *EigenSpokes: Surprising Patterns and Scalable Community Chipping in Large Graphs*. PAKDD 2010. | Nhóm BGT-M (spartan2) |
 | FlowScope | Xiangfeng Li, Shenghua Liu, Zifeng Li, Xiaotian Han, Chuan Shi, Bryan Hooi, He Huang, Xueqi Cheng. *FlowScope: Spotting Money Laundering Based on Graphs*. AAAI 2020. | Nhóm BGT-M (spartan2) |
 
 ## Nguồn gốc code
 
-Quy tắc chung cho cả bốn file:
+Quy tắc chung cho cả ba file:
 
 - Dòng nào khác bản gốc đều có dấu `# [PATCH ...]`.
 - Chỉ xóa nguyên những hàm mà runner không bao giờ gọi.
 - Mọi hàm còn lại giống bản gốc từng dòng.
 - SHA-256 tính trên file gốc sau khi đổi CRLF thành LF.
 
-spartan2 là thư viện `https://github.com/BGT-M/spartan2`, lấy ở commit `7089f8b`. Paper AntiBenford (mục 4.1) ghi đã dùng spartan2 cho mọi đối thủ. Lớp `Model`/`DMmodel` lấy từ `spartan/model/_model.py` và giữ lại trong cả ba file spartan2, nhưng đã bỏ các phương thức không dùng: `Model.__init__`, `Model.__create__`, `DMmodel.__init__`, `DMmodel.__create__`, `DMmodel.run`.
-
-### Fraudar
-
-- Nguồn: FRAUDAR v1.1 (12/06/2018), `http://bhooi.github.io/code/camo.zip`, có link trên `https://bhooi.github.io/projects/fraudar/`. Bản gốc viết cho Python 2.
-- Bản vá:
-  - `np.set_printoptions(threshold='nan')` đổi thành `threshold=sys.maxsize` và thêm `import sys`, vì NumPy mới không nhận `'nan'`.
-  - Bỏ `from __future__ import division` (mặc định trong Python 3) và `from MinTree import MinTree` (lớp đã dán vào file).
-- Hàm đã xóa:
-  - `MinTree.py`: `dump`.
-  - `greedy.py`: `listToSparseMatrix`, `readData`, `injectCliqueCamo`, `jaccard`, `getPrecision`, `getRecall`, `getFMeasure`, `getRowPrecision`, `getRowRecall`, `getRowFMeasure`, `sqrtWeightedAveDegree`, `subsetAboveDegree`.
-- SHA-256 bản gốc:
-  - `greedy.py`: `37ee643cd07f1a962546ae59467f2c821e5baa31739868aa3b9ed9cf3727ad6d`
-  - `MinTree.py`: `7a752097b22cce3e26ab3ea7718bd8cc9777e3ecb06dd4a7c00f5cf1e433f942`
+spartan2 là thư viện `https://github.com/stair-team/spartan2` (trước đây là `BGT-M/spartan2`), lấy ở release [`0.1.3-post4`](https://github.com/stair-team/spartan2/releases/tag/0.1.3-post4) (commit `c9e48a8`, 20/12/2021), bản phát hành cuối trước khi code AntiBenford hoàn thành (15/02/2022). Paper AntiBenford (mục 4.1) ghi đã dùng spartan2 cho mọi đối thủ. Lớp `Model`/`DMmodel` lấy từ `spartan/model/_model.py` và giữ lại trong cả ba file, nhưng đã bỏ các phương thức không dùng: `Model.__init__`, `Model.__create__`, `DMmodel.__init__`, `DMmodel.__create__`, `DMmodel.run`.
 
 ### HoloScope
 
-- Nguồn: `spartan/model/holoscope` của spartan2. Repo gốc `shenghua-liu/HoloScope` chỉ chạy Python 2.7, và README của nó chỉ sang spartan2 cho Python 3. So với commit cuối trước khi paper ra (`c3d123c`, 01/05/2022), file chỉ khác ở chỗ `time.clock` đổi thành `time.perf_counter`.
+- Nguồn: `spartan/model/holoscope` của spartan2 ở release `0.1.3-post4`. Repo gốc `shenghua-liu/HoloScope` chỉ chạy Python 2.7, và README của nó chỉ sang spartan2 cho Python 3.
 - Bản vá:
+  - `time.clock()` đổi thành `time.perf_counter()` (3 chỗ, chỉ dùng để in thời gian), vì Python 3.8 đã bỏ `time.clock`. Bản spartan2 sau này cũng sửa đúng như vậy.
   - `dtype=np.int` đổi thành `dtype=int`, vì NumPy 1.24 đã bỏ `np.int`.
   - `np.array(CU)` và `np.array(CV)` đổi thành `list(...)` (2 chỗ), vì từ NumPy 1.24, mảng có các hàng dài ngắn khác nhau sẽ báo lỗi. Code chỉ dùng `len()` và chỉ số nên kết quả không đổi.
   - Các import trong package thay bằng hàm dán vào file: `MinTree` (`mytools/MinTree.py`), `Model`/`DMmodel` và `param_default` (`util/basicutil.py`).
@@ -75,20 +60,21 @@ spartan2 là thư viện `https://github.com/BGT-M/spartan2`, lấy ở commit `
 - Hàm đã xóa:
   - `holoscopeFraudDect.py`: `score_heristic_level_objects`, `Ptype.ptype2str`, `Ptype.ptypes2str`, `HoloScopeOpt.weightWithDropslop`, `HoloScopeOpt.weightWithIDFprior`, `HoloScopeOpt.evalsusp4ts`, `HoloScopeOpt.evalsusp4rate`, `HoloScopeOpt.tenormatricization`, `HoloScopeOpt.initfastgreedyMD`, `HoloScopeOpt.drawObjectiveCurve`, `HoloScope.__str__`, `HoloScope.anomaly_detection`, `HoloScope.save`.
   - `mytools/MinTree.py`: `getVal`, `setVal`, `dump`.
-- SHA-256 bản gốc: `holoscopeFraudDect.py`: `054c2094d5bfe0cfb270cc46e7f38464069af6af6b863f6a3aac927f8d10e593`
+- SHA-256 bản gốc: `holoscopeFraudDect.py`: `4b4541cdb2f843005c4c29e3dbe129b990d6716d8da1615e4cddaa8195187e9a`
 
 ### EigenSpokes
 
-- Nguồn: `spartan/model/eigenspokes` của spartan2, không đổi kể từ commit `e3ac9bb` (23/04/2022). Tác giả EigenSpokes không công bố code.
-- Bản vá:
-  - **Sửa lỗi thuật toán:** `U[k]` và `V[k]` đổi thành `U[:, k]` và `V[:, k]`. Bản gốc lấy hàng thứ k (độ dài k+3) thay vì vector kỳ dị thứ k, nên chỉ trả về được các chỉ số 0..k+2.
-  - Import `DMmodel` thay bằng lớp dán vào file.
+- Nguồn: `spartan/model/eigenspokes/EigenSpokes.py` của spartan2 ở release `0.1.3-post4` (file sửa lần cuối ở commit `32bc716`, 10/08/2020). Tác giả EigenSpokes không công bố code.
+- Vì sao dùng bản này: đây là bản trong release spartan2 cuối cùng trước khi code AntiBenford của tác giả hoàn thành (15/02/2022). Ngày 23/04/2022 file được viết lại (commit `e3ac9bb`, "fix EigenSpokes"), nên bản mới không thể là bản paper đã chạy. Chạy thử trên 10 bộ synthetic sinh với seed khác nhau, chỉ bản 2020 có cùng hình dạng đường F1 với Hình 2 (lên ở cỡ 50, giảm ở cỡ 110). Bản 2022 cho F1 = 0 ở mọi cỡ.
+- Bản vá: import `DMmodel` thay bằng lớp dán vào file.
 - Hàm đã xóa: `EigenSpokes.anomaly_detection`, `EigenSpokes.save`.
-- SHA-256 bản gốc: `EigenSpokes.py`: `78270392291e188f5b74433ddd75cd3652b6c0d75a59251feaee159fb3f6fb44`
+- Code gốc giữ nguyên cả những chỗ có vẻ là lỗi: `y` lấy từ `U` chứ không từ `V`, ngưỡng của hàng dùng `n_col`.
+- Chạy đúng như spartan2, không vá hành vi: ma trận nguồn × đích với số giao dịch, `run(k=10)` mặc định, chỉ trả nút phía gửi. Trên synthetic, F1 lệch Hình 2 trung bình 0,16 (0,35 / 0,40 / 0,30 / 0,19 so với 0,29 / 0,58 / 0,55 / 0,33). Paper không ghi cách dựng ma trận, nên phần lệch này được giữ nguyên, không chỉnh cho khớp.
+- SHA-256 bản gốc: `EigenSpokes.py`: `2021d56d22a890c031562d06eefa829ee79d6c5290f444a2309380fb18862e16`
 
 ### FlowScope
 
-- Nguồn: `spartan/model/flowscope` của spartan2, không đổi kể từ commit `46692bb` (12/05/2021), tức trước khi paper ra.
+- Nguồn: `spartan/model/flowscope` của spartan2 ở release `0.1.3-post4` (file sửa lần cuối ở commit `46692bb`, 12/05/2021).
 - Bản vá:
   - Import `MinTree` (`flowscope/mytools/MinTree.py`) và `DMmodel` thay bằng lớp dán vào file.
   - Bỏ hai import không dùng: `param_default`, `STensor`.
@@ -101,15 +87,17 @@ spartan2 là thư viện `https://github.com/BGT-M/spartan2`, lấy ở commit `
 
 ## Thiết lập và hành vi cần biết khi so sánh
 
-- **Fraudar**:
-  - Dùng ma trận nguồn × đích nhị phân, vì Fraudar không dùng trọng số. Hàm chính là `logWeightedAveDegree`, gọi qua `detectMultiple`.
-  - Trên synthetic từ size50 trở lên, nó trả về toàn đồ thị. Đây là đúng thuật toán: cả đồ thị có khoảng 32 cạnh/nút, dày hơn một biclique (khoảng 20).
 - **HoloScope**:
   - Dùng ma trận nguồn × đích với số giao dịch trên mỗi cặp nút, level 0 (chỉ cấu trúc), các tham số mặc định của spartan2 (`fastgreedy`, `numSing=10`, `qfun='exp'`, `b=32`).
-  - `--cols level` (mặc định) lấy các cột thuộc đuôi Pareto như spartan2 báo cáo. `--cols nnz` lấy mọi cột có điểm khác 0, kèm cả camouflage. Câu "Holoscope outputs the whole graph" của paper gợi ý họ dùng cách thứ hai.
+  - `--cols nnz` (mặc định) lấy mọi cột có điểm khác 0, kèm cả camouflage. Đây là cách khớp câu "Holoscope outputs the whole graph" và Hình 2 của paper. `--cols level` chỉ lấy các cột thuộc đuôi Pareto như spartan2 báo cáo.
   - Nếu hai khối đầu đã lấy hết mọi hàng, code gốc báo lỗi ARPACK ở khối 3. Khi đó runner chạy lại với ít khối hơn và ghi lý do vào `run_info.json`.
-- **EigenSpokes**: dùng ma trận nguồn × đích với số giao dịch. Spoke k gồm các hàng và cột có giá trị trong vector kỳ dị thứ k vượt ngưỡng 1/√m và 1/√n.
+- **EigenSpokes**: dùng ma trận nguồn × đích với số giao dịch, gọi `run(k=--num-sing)` một lần (mặc định 10 như spartan2). Kết quả là các nút gửi có giá trị nằm ngoài dải ±1/√(n_col+1) ở vector kỳ dị trái thứ k hoặc k−1; bản gốc không trả nút nhận. `-k/--blocks` không dùng cho EigenSpokes.
 - **FlowScope**:
   - Dựng đầu vào theo tutorial chính thức của spartan2. Cạnh có trọng số bằng tổng số tiền, cả hai tầng A→M và M→C dùng cùng ma trận tài khoản × tài khoản, `alpha=4`, `maxsize=-1`.
   - Trên synthetic, đồ thị là hai phía (user chỉ gửi, object chỉ nhận), nên tầng giữa M rỗng và khối trả về A ∪ C, tức toàn bộ nút. `run_info.json` ghi `n_middle = 0` cho các khối này.
-- **Runtime** tính từ sau khi đọc CSV đến khi có tập nút dự đoán, theo đúng quy ước bàn giao. `--seed` cố định vector khởi tạo của ARPACK, nên chạy lại cho cùng kết quả.
+- **Runtime** tính từ sau khi đọc CSV đến khi có tập nút dự đoán, theo đúng quy ước bàn giao.
+- **Seed**: từ SciPy 1.15, `svds` lấy vector khởi tạo ARPACK từ `np.random.default_rng()` nên `np.random.seed` không còn tác dụng, và vector kỳ dị đổi giữa các lần chạy. `_common.seeded_svds` truyền `rng=default_rng(--seed)` vào mọi lời gọi `svds` của code gốc mà không sửa code gốc. Nhờ vậy chạy lại cho cùng kết quả.
+
+## So sánh theo thiết lập của paper
+
+`python AntiBenford_Data_Handoff_v2/paper_comparison/run_paper_comparison.py` chạy AntiBenford (top-3, không hậu kiểm, runner commit `ec04be2`) và ba baseline trên bốn bộ synthetic với cấu hình cố định, rồi ghi `results/paper_comparison/` gồm kết quả từng phương pháp, `summary.md`, `summary.csv`, `fig2_paper_methods.png` (Hình 2, so với số paper) và `f1_all_methods.png`.

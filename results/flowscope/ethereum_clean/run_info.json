@@ -1,10 +1,10 @@
 {
   "method": "flowscope",
   "dataset": "ethereum_clean",
-  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/data/ethereum_clean.csv",
+  "input": "data\\ethereum_clean.csv",
   "n_transactions": 1697301,
-  "runtime_sec": 23.23379870923236,
-  "runtime_sec_wall": 23.23379870923236,
+  "runtime_sec": 40.568324899999425,
+  "runtime_sec_wall": 40.568324899999425,
   "params": {
     "blocks": 3,
     "level": 0,
@@ -16,7 +16,7 @@
       76873
     ],
     "nnz": 574820,
-    "source": "spartan2 spartan/model/flowscope (BGT-M)"
+    "source": "spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/flowscope (BGT-M)"
   },
   "blocks": [
     {
@@ -42,5 +42,5 @@
     }
   ],
   "n_predicted_nodes": 38,
-  "python": "3.11.9"
+  "python": "3.11.4"
 }

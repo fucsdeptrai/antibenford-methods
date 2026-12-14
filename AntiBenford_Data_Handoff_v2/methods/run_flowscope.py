@@ -18,7 +18,7 @@ from _common import NodeView, base_parser, run_all
 
 
 # ============================================================================
-# ORIGINAL: spartan2 spartan/model/flowscope/mytools/MinTree.py
+# ORIGINAL: spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/flowscope/mytools/MinTree.py
 # ============================================================================
 # A tree data structure which stores a list of degrees and can quickly retrieve the min degree element,
 # or modify any of the degrees, each in logarithmic time. It works by creating a binary tree with the
@@ -101,7 +101,7 @@ class MinTree:
         else: raise Exception('The type of ', obj,' is the wrong type! Type is', type(obj))
 
 # ============================================================================
-# ORIGINAL: spartan2 spartan/model/_model.py (Model, DMmodel)
+# ORIGINAL: spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/_model.py (Model, DMmodel)
 # ============================================================================
 class Model():
     '''Basic class of model entity.
@@ -118,7 +118,7 @@ class DMmodel(Model):
     '''
 
 # ============================================================================
-# ORIGINAL: spartan2 spartan/model/flowscope/flowscopeFraudDect.py
+# ORIGINAL: spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/flowscope/flowscopeFraudDect.py
 # ============================================================================
 import sys, os, time
 import numpy as np
@@ -533,7 +533,7 @@ def detect(src, dst, amt, args):
         "blocks": args.blocks, "level": 0, "alpha": args.alpha, "maxsize": args.maxsize,
         "layers": "same N x N amount-weighted matrix for A->M and M->C",
         "matrix_shape": list(sm.shape), "nnz": int(sm.nnz),
-        "source": "spartan2 spartan/model/flowscope (BGT-M)",
+        "source": "spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/flowscope (BGT-M)",
     }
     return blocks, params
 

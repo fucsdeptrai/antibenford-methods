@@ -15,11 +15,11 @@ Usage (from repo root):
   python AntiBenford_Data_Handoff_v2/methods/run_Holoscope.py
   python AntiBenford_Data_Handoff_v2/methods/run_Holoscope.py synthetic_size80 --cols nnz
 """
-from _common import BipartiteView, base_parser, run_all
+from _common import BipartiteView, base_parser, run_all, seeded_svds
 
 
 # ============================================================================
-# ORIGINAL: spartan2 spartan/model/holoscope/mytools/MinTree.py
+# ORIGINAL: spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/holoscope/mytools/MinTree.py
 # ============================================================================
 # A tree data structure which stores a list of degrees and can quickly retrieve the min degree element,
 # or modify any of the degrees, each in logarithmic time. It works by creating a binary tree with the
@@ -57,7 +57,7 @@ class MinTree:
             self.nodes[cur] = nextParent
 
 # ============================================================================
-# ORIGINAL: spartan2 spartan/model/_model.py (Model, DMmodel)
+# ORIGINAL: spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/_model.py (Model, DMmodel)
 # ============================================================================
 class Model():
     '''Basic class of model entity.
@@ -74,7 +74,7 @@ class DMmodel(Model):
     '''
 
 # ============================================================================
-# ORIGINAL: spartan2 spartan/util/basicutil.py (param_default)
+# ORIGINAL: spartan2 release 0.1.3-post4 (c9e48a8) spartan/util/basicutil.py (param_default)
 # ============================================================================
 def param_default(params: dict, key: str, default):
     if type(default) is dict:
@@ -83,7 +83,7 @@ def param_default(params: dict, key: str, default):
         return params[key] if params.__contains__(key) else default
 
 # ============================================================================
-# ORIGINAL: spartan2 spartan/model/holoscope/holoscopeFraudDect.py
+# ORIGINAL: spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/holoscope/holoscopeFraudDect.py
 # ============================================================================
 import sys, os, time
 import numpy as np
@@ -653,7 +653,7 @@ def holoscope_interface(wmat, alg, ptype, qfun, b, rateprop=None, tsprop=None,
     opt.nlocalbests=[] #mainly used for fastgreedy
     gsrows,gbscores,gbestvx = 0,0,0
     for k in range(nblock):
-        start_time = time.perf_counter()
+        start_time = time.perf_counter()  # [PATCH] was time.clock() (removed in Python 3.8)
         if alg == 'greedy':
             n1, n2 = sm.shape
             if n1 + n2 > 1e4:
@@ -668,7 +668,7 @@ def holoscope_interface(wmat, alg, ptype, qfun, b, rateprop=None, tsprop=None,
             print("""alg: {}\n\t+ # of singlular vectors: {}\n""".format(alg, numSing))
             print('initial start')
             opt.initfastgreedy( ptype, numSing, eps=eps )
-            print("::::Finish Init @ ", time.perf_counter() - start_time)
+            print("::::Finish Init @ ", time.perf_counter() - start_time)  # [PATCH] was time.clock() (removed in Python 3.8)
             print('fast greedy algorithm ...')
             opt.fastgreedy()
             opt.nlocalbests.append(opt.fastlocalbest)
@@ -676,7 +676,7 @@ def holoscope_interface(wmat, alg, ptype, qfun, b, rateprop=None, tsprop=None,
             print('No such algorithm: '+alg)
             sys.exit(1)
 
-        print("::::Finish Algorithm @ ", time.perf_counter() - start_time)
+        print("::::Finish Algorithm @ ", time.perf_counter() - start_time)  # [PATCH] was time.clock() (removed in Python 3.8)
 
         srows = opt.bestA.nonzero()[0]
         bscores = np.multiply(opt.bestfbs, opt.bestbsusps)
@@ -860,7 +860,8 @@ def detect(src, dst, amt, args):
         model = HoloScope(_GraphAdapter(sm), alg=args.alg, eps=args.eps,
                           numSing=num_sing, qfun=args.qfun, b=args.b)
         try:
-            nres = model.run(k=k, level=0)
+            with seeded_svds(args.seed):  # each retry starts from the same ARPACK vector
+                nres = model.run(k=k, level=0)
             t_algo = time.perf_counter() - t_try
             break
         except ArpackError as err:
@@ -886,7 +887,7 @@ def detect(src, dst, amt, args):
         # excludes failed attempts; equals the wall time when there were none
         "runtime_sec_override": t_build + t_algo,
         "matrix_shape": list(sm.shape), "nnz": int(sm.nnz),
-        "source": "spartan2 spartan/model/holoscope (BGT-M)",
+        "source": "spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/holoscope (BGT-M)",
     }
     return blocks, params
 
@@ -898,8 +899,10 @@ def main():
     ap.add_argument("--eps", type=float, default=1.6)
     ap.add_argument("--qfun", choices=["exp", "pl", "lin"], default="exp")
     ap.add_argument("--b", type=float, default=32)
-    ap.add_argument("--cols", choices=["level", "nnz"], default="level",
-                    help="which object columns belong to a block (default: level, as spartan2 reports)")
+    ap.add_argument("--cols", choices=["level", "nnz"], default="nnz",
+                    help="which object columns belong to a block: nnz = every column with a non-zero "
+                         "score (default; the paper's \"Holoscope outputs the whole graph\"), "
+                         "level = only the Pareto-tail columns spartan2 reports")
     args = ap.parse_args()
     run_all("holoscope", args, detect)
 

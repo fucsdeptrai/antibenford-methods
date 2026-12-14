@@ -5,28 +5,28 @@ alg: fastgreedy
 	+ # of singlular vectors: 10
 
 initial start
-::::Finish Init @  0.23946908302605152
+::::Finish Init @  0.4215738999992027
 fast greedy algorithm ...
 process 1-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 ...............
 *** *** shaving opt size: 1
-*** *** shaving opt value: 3245.0130146643532
+*** *** shaving opt value: 3245.0130146643537
 === === improved opt size: 1
-=== === improved opt value: 3245.0130146643532
+=== === improved opt value: 3245.0130146643537
 process 2-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 ........
 *** *** shaving opt size: 7
-*** *** shaving opt value: 326.7302136744063
+*** *** shaving opt value: 326.7302136744065
 process 3-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 .....
 *** *** shaving opt size: 5
-*** *** shaving opt value: 15.20638498011801
+*** *** shaving opt value: 15.206384980117898
 process 4-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -52,7 +52,7 @@ process 7-th singular vector
 set up the greedy min tree
 ........
 *** *** shaving opt size: 2
-*** *** shaving opt value: 107.68343031361718
+*** *** shaving opt value: 107.68343031361736
 process 8-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -64,41 +64,41 @@ process 9-th singular vector
 set up the greedy min tree
 ........................
 *** *** shaving opt size: 24
-*** *** shaving opt value: 46.1615379441323
+*** *** shaving opt value: 46.16153794413232
 process 10-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 ...................
 *** *** shaving opt size: 13
 *** *** shaving opt value: 127.89959330368556
-::::Finish Algorithm @  0.5648197503760457
+::::Finish Algorithm @  1.2934859000015422
 removing 1 rows from graph
 alg: fastgreedy
 	+ # of singlular vectors: 10
 
 initial start
-::::Finish Init @  0.2286874996498227
+::::Finish Init @  0.3989934000019275
 fast greedy algorithm ...
 process 1-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 ...............
 *** *** shaving opt size: 1
-*** *** shaving opt value: 3245.0130146643532
+*** *** shaving opt value: 3245.0130146643537
 === === improved opt size: 1
-=== === improved opt value: 3245.0130146643532
+=== === improved opt value: 3245.0130146643537
 process 2-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 ........
 *** *** shaving opt size: 7
-*** *** shaving opt value: 326.7302136744063
+*** *** shaving opt value: 326.7302136744065
 process 3-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 .....
 *** *** shaving opt size: 5
-*** *** shaving opt value: 15.20638498011801
+*** *** shaving opt value: 15.206384980117898
 process 4-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -116,7 +116,7 @@ process 6-th singular vector
 set up the greedy min tree
 ........
 *** *** shaving opt size: 2
-*** *** shaving opt value: 107.68343031361718
+*** *** shaving opt value: 107.68343031361736
 process 7-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -128,7 +128,7 @@ process 8-th singular vector
 set up the greedy min tree
 ........................
 *** *** shaving opt size: 24
-*** *** shaving opt value: 46.1615379441323
+*** *** shaving opt value: 46.16153794413232
 process 9-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -141,28 +141,28 @@ set up the greedy min tree
 ...............................................................................
 *** *** shaving opt size: 5
 *** *** shaving opt value: 88.55416829207938
-::::Finish Algorithm @  0.7933756657876074
+::::Finish Algorithm @  2.2374754000011308
 removing 1 rows from graph
 alg: fastgreedy
 	+ # of singlular vectors: 10
 
 initial start
-::::Finish Init @  0.24826508294790983
+::::Finish Init @  0.4270293999979913
 fast greedy algorithm ...
 process 1-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 ........
 *** *** shaving opt size: 7
-*** *** shaving opt value: 326.7302136744063
+*** *** shaving opt value: 326.7302136744065
 === === improved opt size: 7
-=== === improved opt value: 326.7302136744063
+=== === improved opt value: 326.7302136744065
 process 2-th singular vector
 *** *** shaving ...
 set up the greedy min tree
 .....
 *** *** shaving opt size: 5
-*** *** shaving opt value: 15.20638498011801
+*** *** shaving opt value: 15.206384980117898
 process 3-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -180,7 +180,7 @@ process 5-th singular vector
 set up the greedy min tree
 ........
 *** *** shaving opt size: 2
-*** *** shaving opt value: 107.68343031361718
+*** *** shaving opt value: 107.68343031361736
 process 6-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -192,7 +192,7 @@ process 7-th singular vector
 set up the greedy min tree
 ........................
 *** *** shaving opt size: 24
-*** *** shaving opt value: 46.1615379441323
+*** *** shaving opt value: 46.16153794413232
 process 8-th singular vector
 *** *** shaving ...
 set up the greedy min tree
@@ -210,17 +210,17 @@ process 10-th singular vector
 set up the greedy min tree
 ...............
 *** *** shaving opt size: 15
-*** *** shaving opt value: 22.903643439230464
-::::Finish Algorithm @  0.8416907079517841
+*** *** shaving opt value: 22.903643439230432
+::::Finish Algorithm @  2.168883899998036
 block1: 
 	objective value 4996.401478019547
 	Node size: 1 x 0, edge size 0.0
 	Row and nonzero columns 1 x 1, edge size: 9998.0 with camouflage.
 block2: 
-	objective value 3245.0130146643532
+	objective value 3245.0130146643537
 	Node size: 1 x 0, edge size 0.0
 	Row and nonzero columns 1 x 6, edge size: 35110.0 with camouflage.
 block3: 
-	objective value 326.7302136744063
+	objective value 326.7302136744065
 	Node size: 7 x 4, edge size 27863.0
 	Row and nonzero columns 7 x 501, edge size: 38701.0 with camouflage.

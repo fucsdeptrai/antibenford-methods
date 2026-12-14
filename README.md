@@ -20,7 +20,7 @@ Validator in thống kê JSON của cả sáu bộ benchmark. Xem mô tả kịc
 | Thành viên | Mã cần bổ sung | Nhánh làm việc |
 | --- | --- | --- |
 | Hồng Phúc | `methods/run_antibenford.py` gồm điểm nút, trọng số cạnh, greedy peeling và hậu kiểm cụm | `method/antibenford` |
-| Phạm Phát | `methods/run_fraudar.py` cho baseline Fraudar | `method/fraudar` |
+| Phạm Phát | `methods/run_Holoscope.py`, `methods/run_eigenspokes.py`, `methods/run_flowscope.py` cho các baseline HoloScope, EigenSpokes, FlowScope (spartan2 release 0.1.3-post4) | `method/baselines-spartan2` |
 | Anh Pha | `methods/run_ablations.py` cho Benford-only và Density-only | `method/ablations` |
 
 Tạo nhánh từ `main` rồi mở pull request về `main`. Bảng trên ghi đường dẫn đích cho mã của từng người.
@@ -29,7 +29,7 @@ Tạo nhánh từ `main` rồi mở pull request về `main`. Bảng trên ghi �
 
 1. Đọc giao dịch từ CSV có `source,target,amount`. Giữ nguyên ID từ đầu vào trong dự đoán và chỉ dùng nhãn sau khi đã tạo dự đoán.
 2. Xuất `predictions.csv` với hai cột `rank,node_id` và mỗi ID xuất hiện một lần. `rank` bắt đầu từ 1 và là thứ hạng cụm, hoặc thứ hạng nút nếu phương pháp trả về danh sách nút. Dùng tối đa ba cụm trên mỗi bộ synthetic cho các phương pháp tìm cụm. Trên từng bộ fixed-price, xuất tất cả nút được cảnh báo. Nếu tập dự đoán rỗng, ghi hàng tiêu đề.
-3. Lưu kết quả ở `results/<method>/<dataset>/`. Dùng `antibenford`, `fraudar`, `benford_only` hoặc `density_only` làm tên phương pháp, và tên file đầu vào bỏ đuôi `.csv` làm tên dataset.
+3. Lưu kết quả ở `results/<method>/<dataset>/`. Dùng `antibenford`, `holoscope`, `eigenspokes`, `flowscope`, `benford_only` hoặc `density_only` làm tên phương pháp, và tên file đầu vào bỏ đuôi `.csv` làm tên dataset.
 
 Ví dụ chấm dự đoán AntiBenford sau khi đã chạy trên `synthetic_size80`.
 

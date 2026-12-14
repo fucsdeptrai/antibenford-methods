@@ -1,40 +1,27 @@
 {
   "method": "eigenspokes",
   "dataset": "ethereum_clean",
-  "input": "/Users/hongphuc/workspace/ProjectDataMining/antibenford-methods/data/ethereum_clean.csv",
+  "input": "data\\ethereum_clean.csv",
   "n_transactions": 1697301,
-  "runtime_sec": 2.950666583608836,
-  "runtime_sec_wall": 2.950666583608836,
+  "runtime_sec": 9.224922999997943,
+  "runtime_sec_wall": 9.224922999997943,
   "params": {
-    "blocks": 3,
-    "is_directed": true,
+    "num_sing": 10,
     "matrix_shape": [
       40165,
       75862
     ],
     "nnz": 574820,
-    "source": "spartan2 spartan/model/eigenspokes (BGT-M), U[:,k] fix"
+    "source": "spartan2 release 0.1.3-post4 (c9e48a8) spartan/model/eigenspokes (BGT-M)"
   },
   "blocks": [
     {
       "score": 1,
-      "n_rows": 15,
-      "n_cols": 6,
-      "n_new_nodes": 21
-    },
-    {
-      "score": 2,
-      "n_rows": 8,
-      "n_cols": 30,
-      "n_new_nodes": 18
-    },
-    {
-      "score": 3,
-      "n_rows": 5,
-      "n_cols": 65,
-      "n_new_nodes": 70
+      "n_rows": 65,
+      "n_cols": 0,
+      "n_new_nodes": 65
     }
   ],
-  "n_predicted_nodes": 109,
-  "python": "3.11.9"
+  "n_predicted_nodes": 65,
+  "python": "3.11.4"
 }

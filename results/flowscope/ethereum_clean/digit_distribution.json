@@ -1,5 +1,5 @@
 {
-  "runtime_sec": 23.23379870923236,
+  "runtime_sec": 40.568324899999425,
   "input_wallets": 76873,
   "transactions_excluding_self_loops": 1697301,
   "global_digit_counts": [
