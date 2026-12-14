@@ -47,3 +47,27 @@ Khi so sánh runtime, truyền số giây thực đo qua `--runtime-sec`. Bắt 
 | Bốn bộ synthetic | `predictions.csv` và `metrics.json` với Precision, Recall, F1, recall từng cụm và runtime |
 | Hai bộ fixed-price | `predictions.csv` và `metrics.json` với số nút cảnh báo nhầm, tỷ lệ dương tính giả và `negative_test_pass` |
 | Ethereum | `predictions.csv`, runtime và biểu đồ tần suất chữ số đầu 1–9. Dùng thứ hạng trong CSV để đọc danh sách cụm ví. |
+
+## Chạy AntiBenford
+
+Chạy từ thư mục gốc của repo. Ví dụ với `synthetic_size80`, dùng hệ số hậu kiểm `2` và lấy tối đa ba cụm.
+
+```bash
+python3 methods/run_antibenford.py \
+  --input AntiBenford_Data_Handoff_v2/data/synthetic_size80.csv \
+  --output-dir results/antibenford/synthetic_size80 \
+  --psi-ratio 2 --max-clusters 3
+```
+
+Lấy `runtime_sec` từ `run_summary.json` cùng thư mục rồi truyền cho evaluator khi chấm. Với fixed-price, bỏ đối số `--max-clusters` để ghi mọi cụm được chấp nhận. Để đo độ nhạy, chạy lại sáu bộ có nhãn với hệ số `1.5` và `3`, lưu vào `sensitivity/psi_1_5/` và `sensitivity/psi_3/` bên trong thư mục kết quả từng bộ.
+
+Để chạy toàn bộ Ethereum và xuất biểu đồ PNG, cài `matplotlib` trong môi trường Python rồi chạy lệnh sau.
+
+```bash
+python3 methods/run_antibenford.py \
+  --input data/ethereum_clean.csv \
+  --output-dir results/antibenford/ethereum_clean \
+  --psi-ratio 2 --max-clusters 5 --plot
+```
+
+Runner đếm chữ số từ mọi giao dịch hợp lệ của từng nút và dùng một cạnh vô hướng cho mỗi cặp nút khi tìm cụm. Sau mỗi cụm được chấp nhận, runner loại các nút của cụm và tính lại điểm trên phần còn lại. Hệ số hậu kiểm so sánh \(\chi^2\) trên mỗi nút của ứng viên với giá trị tương ứng của phần đồ thị còn lại.
